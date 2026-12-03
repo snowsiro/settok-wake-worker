@@ -96,7 +96,7 @@ export default {
     const wake = buildWake(env, info);
     if (typeof wake === "string") { console.log("설정 확인: " + wake); return text("skip: config"); }
     ctx.waitUntil(fetch(wake.url, wake.init)
-      .then(r => { if (!r.ok) console.log("wake failed", r.status); })
+      .then(async r => { if (!r.ok) console.log("wake failed", r.status, (await r.text().catch(() => "")).slice(0, 300)); }) // 거절 이유(본문)도 남김. 열쇠는 본문에 없어요
       .catch(e => console.log("wake error", e && e.message)));
     return text("ok");
   },
