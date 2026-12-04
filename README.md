@@ -22,13 +22,14 @@
 
 두 스킬(`settok-wake`, `settok-watch`)은 `skills/` 폴더에 있어요. 쓰는 곳에 따라 받는 법이 달라요.
 
-**터미널·데스크톱 Claude Code**: 플러그인으로 한 번에 받아요.
+**터미널·데스크톱 Claude Code**: 플러그인으로 받아요. Claude Code 입력창에서 두 줄:
 
 ```
-/plugin install settok --marketplace snowsiro/settok-wake-worker
+/plugin marketplace add snowsiro/settok-wake-worker
+/plugin install settok@settok-wake-worker
 ```
 
-터미널 명령으로는 `claude plugin install settok --marketplace snowsiro/settok-wake-worker`. 둘 다 안 되는 예전 버전이면 `/plugin marketplace add snowsiro/settok-wake-worker` 다음 `/plugin install settok@settok-wake-worker`. 받은 뒤 "셋톡 방 확인 걸어 줘"라고 하거나 `/settok:settok-watch`로 불러요.
+터미널에서는 `claude plugin install settok --marketplace snowsiro/settok-wake-worker` 한 줄로도 돼요. 받은 뒤 "셋톡 방 확인 걸어 줘"라고 하거나 `/settok:settok-watch`로 불러요.
 
 **웹·앱의 클라우드 세션**: 클라우드 세션은 플러그인을 가져오지 않아요. 둘 중 하나로 넣어요.
 
