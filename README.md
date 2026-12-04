@@ -28,7 +28,7 @@
 /plugin install settok --marketplace snowsiro/settok-wake-worker
 ```
 
-예전 버전이면 `/plugin marketplace add snowsiro/settok-wake-worker` 다음 `/plugin install settok@settok-wake-worker`. 받은 뒤 "셋톡 방 확인 걸어 줘"라고 하거나 `/settok:settok-watch`로 불러요.
+터미널 명령으로는 `claude plugin install settok --marketplace snowsiro/settok-wake-worker`. 둘 다 안 되는 예전 버전이면 `/plugin marketplace add snowsiro/settok-wake-worker` 다음 `/plugin install settok@settok-wake-worker`. 받은 뒤 "셋톡 방 확인 걸어 줘"라고 하거나 `/settok:settok-watch`로 불러요.
 
 **웹·앱의 클라우드 세션**: 클라우드 세션은 플러그인을 가져오지 않아요. 둘 중 하나로 넣어요.
 
