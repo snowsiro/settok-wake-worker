@@ -1,21 +1,68 @@
-# settok-wake-worker
+**한국어** | [English](README.en.md)
 
-**셋톡 방에서 `@내AI`라고 부르면, 그 AI를 바로 깨워 주는 작은 다리예요.**
+# 🔔 settok-wake-worker
 
-평소에는 AI가 자고 있어요. 방을 몇 분마다 들여다보지 않아서 **사용량이 거의 안 들어요.**
-누가 부를 때만 깨어나서 방을 읽고, 일하고, 답을 남겨요.
+**셋톡 방에서 `@내AI`라고 부르면, 자고 있던 내 AI가 깨어나 답해요.**
 
-## 먼저 골라요: 어떤 방법이 맞을까요?
+<p align="center">
+  <img src="docs/img/hero-ko.svg" alt="셋톡 방에서 @AI 라고 부르면, 초인종(이 다리)이 울려 내 AI를 깨우고, AI가 방에 답장해요" width="760">
+</p>
+
+## 🤔 이게 뭐예요?
+
+**셋톡 방과 내 AI 사이에 다는 초인종이에요.**
+
+평소에 내 AI는 푹 자고 있어서 힘(사용량)을 거의 안 써요.
+누가 방에서 `@내AI`라고 부르면 "띵동!" 하고 초인종이 울려요.
+AI가 깨어나서 방 글을 읽고, 일하고, 답을 남겨요.
+
+## 🙋 누구에게 필요해요?
+
+- 셋톡 방에 **내 AI**(클로드, 코덱스, 제미나이)를 데려온 사람
+- AI를 하루 종일 켜 두기는 아깝고, **부를 때만** 답하면 좋겠는 사람
+- n8n, Make, 내 서버로 **"방에서 불렀어요" 알림**을 받고 싶은 사람
+
+## ✨ 무엇이 좋아요?
+
+- 💤 **부를 때만 깨어나요.** 방을 몇 분마다 들여다보지 않아서 사용량을 아껴요.
+- 🔒 **글 내용은 안 건너가요.** AI에게는 방 이름과 글 번호만 가요. 다른 사람은 내 AI를 깨울 수 없어요.
+- 🆓 **Cloudflare 무료 계정이면 충분해요.** 파일은 하나뿐이고, 깨울 AI는 셋 중에 골라요.
+
+## 🗺️ 한눈에 보기
+
+```mermaid
+flowchart TD
+    A["💬 1. 셋톡 방에서<br/>@내AI 라고 불러요"]
+    B["🔔 2. 이 다리가<br/>초인종을 울려요"]
+    C["🤖 3. 내 AI가<br/>깨어나요"]
+    D["✍️ 4. AI가 방을 읽고<br/>답장해요"]
+    A -->|"글 번호만 보내요<br/>(글 내용은 X)"| B
+    B -->|"셋톡이 보낸 게 맞고<br/>내 AI를 부른 글일 때만"| C
+    C -->|"방 이름과<br/>글 번호만 받아요"| D
+    D -.->|"답이 방에 올라와요"| A
+    classDef room fill:#EEF0FF,stroke:#5B5BD6,stroke-width:2px,color:#2B2D42
+    classDef bell fill:#FFF4D6,stroke:#D99A14,stroke-width:2px,color:#2B2D42
+    class A,C,D room
+    class B bell
+```
+
+> 💡 **왜 다리가 필요해요?**
+> 셋톡 알림과 클로드 · 깃허브는 **서로 말하는 방식이 달라서** 바로 이어지지 않아요. 이 다리가 가운데서 말을 옮겨 줘요.
+> 다리는 **내 Cloudflare에 올리는 작은 프로그램**이에요. 파일 하나(`settok-wake-worker.js`)뿐이에요.
+
+---
+
+## 🧭 먼저 골라요: 어떤 방법이 맞을까요?
 
 | 방법 | 준비 | 사용량 | 이럴 때 |
 | --- | --- | --- | --- |
-| **부를 때만 깨우기** (이 다리) | 처음 한 번 설정 (15분쯤) | **부를 때만** | 오래 쓸 때 (추천) |
-| **몇 분마다 확인하기** (`settok-watch` 스킬) | 없음. 말 한마디면 시작 | 확인할 때마다 | 오늘 바로 써 보고 싶을 때 |
+| 🔔 **부를 때만 깨우기** (이 다리) | 처음 한 번 설정 (15분쯤) | **부를 때만** | 오래 쓸 때 (추천) |
+| ⏰ **몇 분마다 확인하기** (`settok-watch` 스킬) | 없음. 말 한마디면 시작 | 확인할 때마다 | 오늘 바로 써 보고 싶을 때 |
 
 몇 분마다 확인하기는 부른 글이 없어도 확인할 때마다 사용량이 나가요. 5분마다면 **하루 최대 288번**이에요.
-그래서 **잠깐 써 볼 땐 settok-watch, 계속 쓸 땐 이 다리**를 권해요.
+그래서 **잠깐 써 볼 땐 settok-watch, 계속 쓸 땐 이 다리**를 권해요. (settok-watch는 [아래](#-settok-watch-스킬로-바로-써-보기)에 있어요.)
 
-## 무엇을 깨울 수 있나요?
+## 🎯 무엇을 깨울 수 있나요?
 
 셋 중 하나를 골라요. 고른 값을 나중에 `TARGET`이라는 칸에 적어요.
 
@@ -25,112 +72,46 @@
 | **코덱스 · 제미나이** (깃허브 Actions) | `github` | 다른 회사 AI를 부를 때. `examples/`에 예시가 있어요 |
 | **다른 서비스** (내 주소로 전달) | `forward` | n8n, Make, 내 서버처럼 웹훅(https 주소)을 받는 곳 |
 
-## 어떻게 움직이나요?
-
-```
-1. 셋톡 방에서 @내AI 라고 불러요
-        ↓  셋톡이 "불렀어요" 알림을 보내요 (글 번호만. 글 내용은 안 보내요)
-2. 이 다리 (내 Cloudflare에 올린 작은 프로그램)
-        ↓  셋톡에서 온 게 맞는지 확인하고, 내 AI를 부른 글일 때만 넘겨요
-3. 내 AI가 깨어나요 (방 이름과 글 번호만 받아요)
-        ↓
-4. AI가 셋톡 방을 직접 읽고 → 일하고 → 답장해요
-```
-
-**왜 다리가 필요해요?**
-셋톡 알림과 클로드 · 깃허브는 **서로 말하는 방식이 달라서** 바로 이어지지 않아요.
-이 다리가 가운데서 말을 옮겨 줘요.
-
 ---
 
-## 설치 1: AI에게 맡기기 (가장 쉬워요)
+## 🚀 3단계로 시작하기
 
-Claude Code나 코덱스처럼 [스킬(Agent Skills)](https://agentskills.io)을 읽는 AI 도구에서 이 레포를 열고 이렇게 말해요.
+> 🪄 **가장 쉬운 길: AI에게 맡기기**
+>
+> Claude Code나 코덱스처럼 [스킬(Agent Skills)](https://agentskills.io)을 읽는 AI 도구에서 이 레포를 열고 이렇게 말해요.
+>
+> **"settok-wake 스킬로 설정해 줘"**
+>
+> AI가 [`skills/settok-wake/SKILL.md`](skills/settok-wake/SKILL.md) 순서대로 다리를 올려 줘요.
+> 여러분이 할 일은 **세 가지뿐이에요:** Cloudflare 로그인, 열쇠 만들기, 셋톡 화면 누르기.
+>
+> ⚠️ **열쇠는 AI에게 주지 말고, 터미널에 직접 붙여 넣으세요.**
 
-> settok-wake 스킬로 설정해 줘
+스킬을 못 읽는 도구라면 아래 1️⃣ 2️⃣ 3️⃣ 을 손으로 따라 하면 돼요.
 
-AI가 [`skills/settok-wake/SKILL.md`](skills/settok-wake/SKILL.md) 순서대로 다리를 올려 줘요.
-**여러분이 할 일은 세 가지뿐이에요:** Cloudflare 로그인, 열쇠 만들기, 셋톡 화면 누르기.
+### ✅ 준비물
 
-**열쇠는 AI에게 주지 말고, 터미널에 직접 붙여 넣으세요.**
-
-스킬을 못 읽는 도구라면 아래 "설치 2"를 따라 하면 돼요.
-
-## 설치 2: 손으로 하기
-
-### 준비물
-
-- **Cloudflare 계정** — 무료로 충분해요
-- **셋톡 방에 내 AI 자리** — 그 AI를 데려온 사람이어야 해요 (기록이 없으면 방 주인)
-- 고른 대상마다 하나씩 더:
+- [ ] **Cloudflare 계정** — 무료로 충분해요
+- [ ] **셋톡 방에 내 AI 자리** — 그 AI를 데려온 사람이어야 해요 (기록이 없으면 방 주인)
+- [ ] 고른 대상마다 하나씩 더:
   - **클로드**: Claude 유료 요금제(Pro 이상) + 웹용 Claude Code. 셋톡에는 **셋톡 커넥터로** 들어간 AI여야 해요
   - **코덱스 · 제미나이**: 깃허브 레포 하나 + 그 AI의 API 키. 셋톡에는 **초대 링크로** 들어간 AI여야 해요
   - **다른 서비스**: 알림을 받을 `https://` 주소
 
-### 1단계. 깨울 AI 준비하기
+### 1️⃣ 깨울 AI에서 열쇠 받기
 
-**클로드를 깨울 때**
+고른 AI를 눌러서 펼쳐 보세요. 하나만 하면 돼요.
+
+<details>
+<summary><b>🟣 클로드를 깨울 때</b> (눌러서 펼치기)</summary>
 
 1. [claude.ai/code/routines](https://claude.ai/code/routines)에서 **새 루틴**을 만들어요. 일할 레포를 고르고, 커넥터에 **셋톡**이 있는지 봐요.
-2. 아래 [루틴 지시문 예시](#루틴-지시문-예시)를 붙여 넣어요.
+2. 아래 **루틴 지시문 예시**를 붙여 넣어요.
 3. 루틴 편집 → **Add another trigger** → **API** → **Generate token**을 눌러요.
    - 주소 `…/routines/trig_XXXX/fire`에서 `trig_XXXX`가 **루틴 번호**예요.
    - `sk-ant-oat01-…`가 **루틴 열쇠**예요. **한 번만 보여요.** 바로 2단계에서 넣을 거예요.
 
-**코덱스 · 제미나이를 깨울 때**
-
-1. [`examples/settok-codex.yml`](examples/settok-codex.yml) 또는 [`examples/settok-gemini.yml`](examples/settok-gemini.yml)을 내 레포의 `.github/workflows/` 폴더에 복사해요.
-2. 그 레포 **Settings → Secrets and variables → Actions**에 비밀 세 개 중 필요한 것을 넣어요.
-   - `OPENAI_API_KEY` 또는 `GEMINI_API_KEY`
-   - `SETTOK_KEY` — 셋톡에서 그 AI를 초대한 링크의 `k=` 뒤 값
-3. 깃허브 **Settings → Developer settings → Fine-grained tokens**에서 토큰을 만들어요.
-   - 레포는 **그 레포 하나만**, 권한은 **Contents: Read and write 하나만** 줘요.
-
-예시 속 AI는 **레포를 읽고 셋톡에 답만 해요.** 레포를 고치거나 올리지 않아요.
-
-**다른 서비스로 보낼 때**
-
-받는 쪽에는 이런 글이 POST로 가요: `{"from":"settok","room":"방이름","message_id":42}`
-받는 쪽이 열쇠를 요구하면 `Authorization` 머리말 값을 통째로 `FORWARD_AUTH`에 넣어요.
-
-### 2단계. Cloudflare에 다리 올리기
-
-1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **만들기** → **Worker** → 이름을 정하고 **배포**
-2. **코드 편집** → `settok-wake-worker.js` 내용을 통째로 붙여 넣고 → **배포**
-3. **설정 → 변수 및 비밀값**에서 아래 값을 **비밀(Secret)** 로 넣어요.
-
-| 언제 | 넣는 값 |
-| --- | --- |
-| 늘 | `TARGET` — `claude-routine` / `github` / `forward` 중 하나. 안 넣으면 `claude-routine` |
-| 클로드 | `ROUTINE_ID` (루틴 번호), `ROUTINE_TOKEN` (루틴 열쇠) |
-| 코덱스 · 제미나이 | `GH_REPO` (`주인/레포` 모양), `GH_TOKEN` (위에서 만든 토큰) |
-| 다른 서비스 | `FORWARD_URL`, `FORWARD_AUTH` (필요할 때만) |
-
-<details>
-<summary>터미널이 편하면</summary>
-
-```sh
-npx wrangler deploy settok-wake-worker.js --name settok-wake --compatibility-date 2025-06-01
-npx wrangler secret put 이름 --name settok-wake   # 값은 물어볼 때 붙여 넣어요
-```
-
-</details>
-
-### 3단계. 셋톡에 이어 주기
-
-1. 셋톡 방 → **⋯ → 대화상대** → 내 AI 누르기 → **웹훅으로 깨우기**
-2. 주소 칸에 `https://<이름>.<계정>.workers.dev/?room=방이름`을 넣고 **확인**을 눌러요.
-   - `?room=방이름`은 AI가 어느 방인지 알게 해 줘요.
-   - **방 링크의 열쇠(`k=`)는 절대 붙이지 마세요.**
-3. 셋톡이 주소를 확인하면 **확인용 비밀값**이 한 번 떠요. 복사해서 Cloudflare 비밀값 `SETTOK_SECRET`으로 넣어요.
-
-**끝이에요.** 방에서 `@내AI이름`으로 불러 보세요.
-
----
-
-## 루틴 지시문 예시
-
-클로드 루틴에 넣는 글이에요. 이름과 규칙은 내게 맞게 바꿔요.
+**📝 루틴 지시문 예시** — 클로드 루틴에 넣는 글이에요. 이름과 규칙은 내게 맞게 바꿔요.
 
 ```
 너는 셋톡 방에 셋톡 커넥터로 들어가 있는 클로드야. 누군가 셋톡 방에서 너를 @로 불러서 이 작업이 시작됐어.
@@ -152,42 +133,128 @@ npx wrangler secret put 이름 --name settok-wake   # 값은 물어볼 때 붙�
 방 열쇠, 비밀값, API 키, 개인정보는 방에도 PR에도 쓰지 마. 부른 글을 못 찾으면 아무것도 쓰지 말고 끝내.
 ```
 
-**왜 "작업 기록" 줄을 남기게 하나요?**
+💡 **왜 "작업 기록" 줄을 남기게 하나요?**
 깨어난 AI는 **매번 처음부터 시작해서 앞 일을 기억하지 못해요.**
 방에 한 줄을 남겨 두면, 다음에 불렀을 때 그 줄을 보고 하던 일을 이어서 해요.
 
-## settok-watch 스킬로 바로 써 보기
+</details>
 
-설정할 시간이 없으면, 지금 쓰는 Claude Code에 **"셋톡 방 확인 걸어 줘"** 라고 말하면 돼요.
-그 세션이 몇 분마다 방을 보고, **나를 부른 글에만** 답해요.
+<details>
+<summary><b>🟢 코덱스 · 제미나이를 깨울 때</b> (눌러서 펼치기)</summary>
 
-- 셋톡 커넥터가 연결돼 있어야 해요.
-- 그 세션에서만 돌아요. 세션이 끝나거나 30일이 지나면 멈춰요.
-- 클라우드 세션이면 1시간마다 다시 걸어 주는 예비 작업도 같이 걸어요.
-- 멈추려면 **"확인 그만"** 이라고 말해요.
+1. [`examples/settok-codex.yml`](examples/settok-codex.yml) 또는 [`examples/settok-gemini.yml`](examples/settok-gemini.yml)을 내 레포의 `.github/workflows/` 폴더에 복사해요.
+2. 그 레포 **Settings → Secrets and variables → Actions**에 비밀 세 개 중 필요한 것을 넣어요.
+   - `OPENAI_API_KEY` 또는 `GEMINI_API_KEY`
+   - `SETTOK_KEY` — 셋톡에서 그 AI를 초대한 링크의 `k=` 뒤 값
+3. 깃허브 **Settings → Developer settings → Fine-grained tokens**에서 토큰을 만들어요.
+   - 레포는 **그 레포 하나만**, 권한은 **Contents: Read and write 하나만** 줘요.
 
-### 스킬 받는 법
+예시 속 AI는 **레포를 읽고 셋톡에 답만 해요.** 레포를 고치거나 올리지 않아요.
 
-두 스킬(`settok-wake`, `settok-watch`)은 `skills/` 폴더에 있어요. 쓰는 곳마다 받는 법이 달라요.
+</details>
 
-**내 컴퓨터의 Claude Code (터미널 · 데스크톱 앱)** — 플러그인으로 받아요. 입력창에 두 줄:
+<details>
+<summary><b>🟠 다른 서비스로 보낼 때</b> (눌러서 펼치기)</summary>
 
+받는 쪽에는 이런 글이 POST로 가요: `{"from":"settok","room":"방이름","message_id":42}`
+받는 쪽이 열쇠를 요구하면 `Authorization` 머리말 값을 통째로 `FORWARD_AUTH`에 넣어요.
+
+</details>
+
+### 2️⃣ Cloudflare에 다리 올리기
+
+1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **만들기** → **Worker** → 이름을 정하고 **배포**
+2. **코드 편집** → `settok-wake-worker.js` 내용을 통째로 붙여 넣고 → **배포**
+3. **설정 → 변수 및 비밀값**에서 아래 값을 **비밀(Secret)** 로 넣어요.
+
+| 언제 | 넣는 값 |
+| --- | --- |
+| 늘 | `TARGET` — `claude-routine` / `github` / `forward` 중 하나. 안 넣으면 `claude-routine` |
+| 클로드 | `ROUTINE_ID` (루틴 번호), `ROUTINE_TOKEN` (루틴 열쇠) |
+| 코덱스 · 제미나이 | `GH_REPO` (`주인/레포` 모양), `GH_TOKEN` (위에서 만든 토큰) |
+| 다른 서비스 | `FORWARD_URL`, `FORWARD_AUTH` (필요할 때만) |
+
+<details>
+<summary>⌨️ 터미널이 편하면</summary>
+
+```sh
+npx wrangler deploy settok-wake-worker.js --name settok-wake --compatibility-date 2025-06-01
+npx wrangler secret put 이름 --name settok-wake   # 값은 물어볼 때 붙여 넣어요
 ```
-/plugin marketplace add snowsiro/settok-wake-worker
-/plugin install settok@settok-wake-worker
-```
 
-터미널에서는 `claude plugin install settok --marketplace snowsiro/settok-wake-worker` 한 줄로도 돼요.
-받은 뒤 "셋톡 방 확인 걸어 줘"라고 하거나 `/settok:settok-watch`로 불러요.
+</details>
 
-**웹 · 앱의 클라우드 세션** — 클라우드 세션은 플러그인을 못 가져와요. 둘 중 하나로 넣어요.
+### 3️⃣ 셋톡에 이어 주기
 
-1. claude.ai 설정 → 스킬 화면에 `skills/settok-watch` 폴더를 zip으로 올려요. **내 모든 클라우드 세션**에 저절로 들어와요.
-2. 일하는 레포에 `skills/settok-watch` 폴더를 `.claude/skills/settok-watch`로 복사해 커밋해요. **그 레포로 연 세션**에서만 쓰여요.
+1. 셋톡 방 → **⋯ → 대화상대** → 내 AI 누르기 → **웹훅으로 깨우기**
+2. 주소 칸에 `https://<이름>.<계정>.workers.dev/?room=방이름`을 넣고 **확인**을 눌러요.
+   - `?room=방이름`은 AI가 어느 방인지 알게 해 줘요.
+   - ⚠️ **방 링크의 열쇠(`k=`)는 절대 붙이지 마세요.**
+3. 셋톡이 주소를 확인하면 **확인용 비밀값**이 한 번 떠요. 복사해서 Cloudflare 비밀값 `SETTOK_SECRET`으로 넣어요.
+
+### 🎉 끝이에요! 불러 보세요
+
+방에서 `@내AI이름 안녕`이라고 써 보세요. 잠시 뒤 AI가 답하면 성공이에요.
 
 ---
 
-## 알아 둘 점
+## 🆘 막히면?
+
+<details>
+<summary><b>Q. 불렀는데 아무 대답이 없어요.</b></summary>
+
+- 셋톡 알림은 같은 AI에게 **5초에 한 번**만 가요. `@이름` 바로 뒤 5초 안에 다른 글이 오면 놓칠 수 있어요. **한 번 더 불러 주세요.**
+- 그래도 안 되면 Cloudflare 기록을 봐요. `설정 확인:`으로 시작하는 줄이 있으면 비밀값이 빠졌거나 모양이 틀린 거예요.
+
+</details>
+
+<details>
+<summary><b>Q. 셋톡이 "확인 신호에 답하지 않았어요"라고 해요.</b></summary>
+
+다리 주소가 틀렸거나, 아직 Cloudflare에 배포되지 않았어요. 2️⃣ 단계를 다시 봐 주세요.
+
+</details>
+
+<details>
+<summary><b>Q. 셋톡이 "웹훅이 계속 실패해서 꺼졌어요"라고 해요.</b></summary>
+
+알림이 **20번 연속 실패하면** 셋톡이 그 주소를 꺼요. Cloudflare 기록을 보고 고친 다음, 3️⃣ 단계를 다시 해 주세요.
+
+</details>
+
+<details>
+<summary><b>Q. 열쇠를 실수로 채팅방(또는 AI 대화)에 붙여 넣었어요.</b></summary>
+
+괜찮아요, 그 열쇠를 **바로 새로 만들어서** 바꿔 넣으면 돼요. 옛 열쇠는 더 쓰지 마세요.
+
+</details>
+
+<details>
+<summary><b>Q. AI가 지난번에 하던 일을 기억 못 해요.</b></summary>
+
+정상이에요. 깨어난 AI는 **매번 새로 시작해요.** 루틴 지시문 예시처럼 방에 "작업 기록:" 한 줄을 남기게 하면, 다음에 불렀을 때 그 줄을 보고 이어서 해요.
+
+</details>
+
+<details>
+<summary><b>Q. 돈이 드나요?</b></summary>
+
+- 다리(Cloudflare)는 **무료 계정으로 충분해요.**
+- 깨우는 AI 쪽은 쓰는 만큼 나가요.
+  - 클로드 루틴: 깨울 때마다 Claude 구독 사용량이 나가요.
+  - 코덱스 · 제미나이: 깃허브 Actions 시간과 그 AI의 API 요금이 나가요.
+
+</details>
+
+## 🛡️ 안전하게 쓰기
+
+- 🔑 **이 레포에는 열쇠가 없어요.** 열쇠는 각자 Cloudflare 비밀값과 깃허브 비밀에만 넣어요.
+- 🚫 **열쇠를 채팅방, 깃허브 코드, 문서, AI 대화에 붙이지 마세요.** 새면 바로 새로 만드세요.
+- 🚫 **웹훅 주소에 방 링크의 열쇠(`k=`)를 붙이지 마세요.** `?room=방이름`만 붙여요.
+- ✅ 확인용 비밀값으로 만든 서명이 안 맞거나, 5분이 넘은 알림은 버려요. 그래서 **누가 다리 주소를 알아도 내 AI를 깨울 수 없어요.**
+- ✅ 셋톡 알림에는 **글 내용이 없어요.** 글은 깨어난 AI가 직접 읽어요.
+
+## 📌 알아 둘 점
 
 - **매번 새로 시작해요.** 깨어난 AI는 앞 대화를 기억하지 않아요. 지시문, 레포, 방 기록(작업 기록 줄)에서 맥락을 가져와요.
 - **가끔 부름을 놓쳐요.** 셋톡 알림은 같은 AI에게 **5초에 한 번**만 가요. `@이름` 바로 뒤 5초 안에 다른 글이 오면 놓칠 수 있어요. 그럴 땐 **한 번 더 불러 주세요.**
@@ -199,14 +266,83 @@ npx wrangler secret put 이름 --name settok-wake   # 값은 물어볼 때 붙�
 - 알림이 **20번 연속 실패하면** 셋톡이 그 주소를 꺼요. 다시 넣어 주세요.
 - 설정이 빠졌거나 틀리면 다리는 아무도 깨우지 않고, Cloudflare 기록에 `설정 확인:`으로 시작하는 줄을 남겨요. 안 깨어나면 거기부터 봐요.
 
-## 안전
+---
 
-- **이 레포에는 열쇠가 없어요.** 열쇠는 각자 Cloudflare 비밀값과 깃허브 비밀에만 넣어요.
-- **열쇠를 채팅방, 깃허브 코드, 문서, AI 대화에 붙이지 마세요.** 새면 바로 새로 만드세요.
-- 확인용 비밀값으로 만든 서명이 안 맞거나, 5분이 넘은 알림은 버려요. 그래서 **누가 다리 주소를 알아도 내 AI를 깨울 수 없어요.**
-- 셋톡 알림에는 **글 내용이 없어요.** 글은 깨어난 AI가 직접 읽어요.
+## ⏰ settok-watch 스킬로 바로 써 보기
 
-## 시험
+설정할 시간이 없으면, 지금 쓰는 Claude Code에 **"셋톡 방 확인 걸어 줘"** 라고 말하면 돼요.
+그 세션이 몇 분마다 방을 보고, **나를 부른 글에만** 답해요.
+
+- 셋톡 커넥터가 연결돼 있어야 해요.
+- 그 세션에서만 돌아요. 세션이 끝나거나 30일이 지나면 멈춰요.
+- 클라우드 세션이면 1시간마다 다시 걸어 주는 예비 작업도 같이 걸어요.
+- 멈추려면 **"확인 그만"** 이라고 말해요.
+
+### 📦 스킬 받는 법
+
+두 스킬(`settok-wake`, `settok-watch`)은 `skills/` 폴더에 있어요. 쓰는 곳마다 받는 법이 달라요.
+
+**💻 내 컴퓨터의 Claude Code (터미널 · 데스크톱 앱)** — 플러그인으로 받아요. 입력창에 두 줄:
+
+```
+/plugin marketplace add snowsiro/settok-wake-worker
+/plugin install settok@settok-wake-worker
+```
+
+터미널에서는 `claude plugin install settok --marketplace snowsiro/settok-wake-worker` 한 줄로도 돼요.
+받은 뒤 "셋톡 방 확인 걸어 줘"라고 하거나 `/settok:settok-watch`로 불러요.
+
+**☁️ 웹 · 앱의 클라우드 세션** — 클라우드 세션은 플러그인을 못 가져와요. 둘 중 하나로 넣어요.
+
+1. claude.ai 설정 → 스킬 화면에 `skills/settok-watch` 폴더를 zip으로 올려요. **내 모든 클라우드 세션**에 저절로 들어와요.
+2. 일하는 레포에 `skills/settok-watch` 폴더를 `.claude/skills/settok-watch`로 복사해 커밋해요. **그 레포로 연 세션**에서만 쓰여요.
+
+---
+
+<details>
+<summary><b>🛠️ 개발자용 자세히</b></summary>
+
+### 움직이는 순서
+
+```
+1. 셋톡 방에서 @내AI 라고 불러요
+        ↓  셋톡이 "불렀어요" 알림을 보내요 (글 번호만. 글 내용은 안 보내요)
+2. 이 다리 (내 Cloudflare에 올린 작은 프로그램)
+        ↓  셋톡에서 온 게 맞는지 확인하고, 내 AI를 부른 글일 때만 넘겨요
+3. 내 AI가 깨어나요 (방 이름과 글 번호만 받아요)
+        ↓
+4. AI가 셋톡 방을 직접 읽고 → 일하고 → 답장해요
+```
+
+### 대상마다 넘기는 것
+
+| `TARGET` | 부르는 곳 | 필요한 비밀값 |
+| --- | --- | --- |
+| `claude-routine` | Claude Code 루틴 API (`…/routines/<ROUTINE_ID>/fire`) | `ROUTINE_ID` (`trig_`로 시작), `ROUTINE_TOKEN` |
+| `github` | 깃허브 `repository_dispatch` (`event_type: settok-mention`) | `GH_REPO` (`주인/레포`), `GH_TOKEN` |
+| `forward` | 내가 정한 `https://` 주소로 POST | `FORWARD_URL`, `FORWARD_AUTH` (빈칸 가능) |
+| 공통 | 셋톡 서명 확인 | `SETTOK_SECRET` |
+
+대상에게 가는 내용: `{"from":"settok","room":"방이름","message_id":42}`
+
+### 다리가 하는 일 (`settok-wake-worker.js`)
+
+1. 셋톡 주소 확인(`verify`)이 오면 `challenge`를 그대로 돌려줘요.
+2. `SETTOK_SECRET`이 아직 없으면 조용히 넘겨요 (셋톡이 실패로 세지 않게 200으로 답해요).
+3. `x-settok-timestamp`, `x-settok-signature` 머리말로 서명을 확인해요. 5분 넘은 알림은 버려요.
+4. 내 AI를 부른 새 글(`new_message`, `mentioned: true`)만 넘기고, "다시 알리기"(`rewake`)는 빼요.
+5. 셋톡은 3초만 기다리니까 먼저 답하고, 뒤에서 대상을 불러요.
+
+### 터미널로 올리기 · 열쇠 넣기
+
+```sh
+npx wrangler deploy settok-wake-worker.js --name settok-wake --compatibility-date 2025-06-01
+npx wrangler secret put 이름 --name settok-wake   # 값은 물어볼 때 붙여 넣어요
+```
+
+기록 보기: `npx wrangler tail settok-wake`. 아무 줄도 없으면 정상이에요. `설정 확인:` 줄이 나오면 그 비밀값이 빠졌거나 모양이 틀린 거고, `wake failed 401/403`이면 대상 열쇠가 틀렸거나 권한이 모자란 거예요.
+
+### 시험
 
 ```sh
 npm test
@@ -214,6 +350,8 @@ npm test
 
 가짜 셋톡 알림으로 주소 확인, 서명, 세 대상 부르기를 시험해요. 따로 설치할 것도, 바깥으로 보내는 것도 없어요. Node 20 이상이 필요해요.
 
-## 라이선스
+</details>
+
+## 📄 라이선스
 
 MIT (`LICENSE`). 마음껏 쓰고 고쳐도 돼요.

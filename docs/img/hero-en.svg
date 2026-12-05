@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 320" width="880" height="320" role="img" aria-label="Mention @AI in a Settok room, the doorbell (this bridge) rings and wakes your AI, and your AI replies in the room">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5B5BD6"/>
+    </marker>
+    <marker id="ahy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#D99A14"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+    .t { font-size: 24px; font-weight: 700; fill: #2B2D42; }
+    .s { font-size: 18px; font-weight: 600; fill: #5B5BD6; }
+    .r { font-size: 18px; font-weight: 600; fill: #B07A06; }
+  </style>
+  <rect x="1" y="1" width="878" height="318" rx="24" fill="#F7F7FC" stroke="#E4E5F0" stroke-width="2"/>
+
+  <!-- titles -->
+  <text class="t" x="155" y="40" text-anchor="middle">Settok room</text>
+  <text class="t" x="440" y="40" text-anchor="middle">Doorbell (this bridge)</text>
+  <text class="t" x="690" y="40" text-anchor="middle">Your AI</text>
+
+  <!-- chat room -->
+  <rect x="45" y="62" width="220" height="170" rx="16" fill="#FFFFFF" stroke="#D6D8E6" stroke-width="2"/>
+  <line x1="45" y1="88" x2="265" y2="88" stroke="#ECEDF4" stroke-width="2"/>
+  <circle cx="62" cy="75" r="4" fill="#D6D8E6"/><circle cx="76" cy="75" r="4" fill="#D6D8E6"/><circle cx="90" cy="75" r="4" fill="#D6D8E6"/>
+  <rect x="62" y="102" width="110" height="20" rx="10" fill="#EEF0F5"/>
+  <rect x="62" y="132" width="140" height="28" rx="14" fill="#5B5BD6"/>
+  <text x="78" y="151" font-size="15" font-weight="700" fill="#FFFFFF">@AI  help!</text>
+  <rect x="120" y="172" width="128" height="40" rx="14" fill="#FFF4D6" stroke="#F5C04A" stroke-width="2"/>
+  <rect x="134" y="183" width="70" height="7" rx="3.5" fill="#E9B949"/>
+  <rect x="134" y="196" width="96" height="7" rx="3.5" fill="#F2D488"/>
+
+  <!-- arrow 1 -->
+  <line x1="278" y1="146" x2="372" y2="146" stroke="#5B5BD6" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <text class="s" x="325" y="130" text-anchor="middle">@mention</text>
+
+  <!-- bell -->
+  <path d="M392 120 q-12 24 0 48" fill="none" stroke="#5B5BD6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M488 120 q12 24 0 48" fill="none" stroke="#5B5BD6" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="440" cy="98" r="6" fill="#2B2D42"/>
+  <path d="M440 104 c-24 0 -38 19 -38 42 v20 l-12 14 h100 l-12 -14 v-20 c0 -23 -14 -42 -38 -42 z" fill="#FFE39A" stroke="#2B2D42" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="440" cy="190" r="8" fill="#2B2D42"/>
+
+  <!-- arrow 2 -->
+  <line x1="508" y1="146" x2="602" y2="146" stroke="#5B5BD6" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+  <text class="s" x="555" y="130" text-anchor="middle">wake up</text>
+
+  <!-- AI robot -->
+  <line x1="690" y1="92" x2="690" y2="72" stroke="#2B2D42" stroke-width="3"/>
+  <circle cx="690" cy="68" r="7" fill="#F5C04A" stroke="#2B2D42" stroke-width="2.5"/>
+  <rect x="622" y="92" width="136" height="110" rx="28" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3"/>
+  <circle cx="664" cy="140" r="10" fill="#2B2D42"/>
+  <circle cx="716" cy="140" r="10" fill="#2B2D42"/>
+  <circle cx="667" cy="137" r="3" fill="#FFFFFF"/>
+  <circle cx="719" cy="137" r="3" fill="#FFFFFF"/>
+  <path d="M670 168 q20 14 40 0" fill="none" stroke="#2B2D42" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="640" cy="164" r="7" fill="#FFD3DE"/><circle cx="740" cy="164" r="7" fill="#FFD3DE"/>
+  <text x="772" y="96" font-size="22" font-weight="700" fill="#C3C6DA">z</text>
+  <text x="790" y="78" font-size="16" font-weight="700" fill="#D9DBE8">z</text>
+  <path d="M606 98 l-12 -10 M600 118 l-16 -2 M774 128 l16 -2 M772 150 l14 6" stroke="#F5C04A" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- reply arrow -->
+  <path d="M690 210 C 690 300, 300 300, 214 242" fill="none" stroke="#D99A14" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#ahy)"/>
+  <text class="r" x="452" y="262" text-anchor="middle">replies in the room</text>
+</svg>
