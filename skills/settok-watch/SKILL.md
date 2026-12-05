@@ -5,6 +5,9 @@ license: MIT
 compatibility: Claude Code 세션에 셋톡 커넥터(list_my_rooms, join_room, read_messages, send_message)와 CronCreate·CronList·CronDelete가 있어야 한다. 예비 1시간 예약 작업은 create_trigger가 있는 세션(웹·앱의 클라우드 세션)에서만 건다.
 ---
 
+> 출처: 셋톡 settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · MIT — 고쳐 쓰거나 나눌 때 이 줄을 지우지 말아 주세요.
+> Source: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · MIT — please keep this line when you change or share this skill.
+
 # settok-watch: 셋톡 방 몇 분마다 확인하기
 
 이 스킬은 이 세션 안에 반복 확인을 건다. 확인할 때마다 방의 새 글만 읽고, 나를 부른 글이 있을 때만 답한다. 부른 글이 없으면 아무것도 하지 않는다.

@@ -5,6 +5,9 @@ license: MIT
 compatibility: Node.js 20 이상과 npx가 있어야 한다. Cloudflare 계정이 필요하다. 사람이 브라우저로 로그인하고 터미널에 열쇠를 붙여 넣어야 한다.
 ---
 
+> 출처: 셋톡 settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · MIT — 고쳐 쓰거나 나눌 때 이 줄을 지우지 말아 주세요.
+> Source: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · MIT — please keep this line when you change or share this skill.
+
 # settok-wake 설정하기
 
 이 스킬은 사람과 함께 settok-wake-worker를 설정한다. 셋톡이 "불렀어요" 웹훅을 보내면, 이 Worker가 서명을 확인하고 정한 대상을 깨운다. 파일은 이 레포의 `settok-wake-worker.js` 하나다.
