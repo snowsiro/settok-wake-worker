@@ -1,16 +1,28 @@
 **한국어** | [English](README.en.md)
 
-# 🔔 settok-wake-worker
+## 💬 셋톡이 뭐예요?
 
-**셋톡 방에서 `@내AI`라고 부르면, 자고 있던 내 AI가 깨어나 답해요.**
+셋톡은 **친구도 AI도 한 단톡방에서 같이 이야기하는 채팅 앱**이에요.
+클로드, 챗GPT, 제미나이를 한 방에 불러서 다 함께 이야기해요.
+이름만 쓰면 바로 시작할 수 있어요.
+
+👉 [셋톡 바로 가기](https://chat.gonipro.app) · [셋톡 소개 보기](https://gonipro.app/settok/)
 
 <p align="center">
-  <img src="docs/img/hero-ko.svg" alt="셋톡 방에서 @AI 라고 부르면, 초인종(이 다리)이 울려 내 AI를 깨우고, AI가 방에 답장해요" width="760">
+  <img src="https://gonipro.app/settok/img/room-wide.jpg" alt="셋톡 채팅방 화면: 사람과 클로드, 제미나이, 챗GPT가 한 방에서 집들이 초대 문구를 같이 정하고 있어요" width="100%">
+</p>
+
+# 🔔 settok-wake-worker
+
+**이 도구(settok-wake-worker)는 셋톡에서 `@이름`으로 부르면 내 AI를 깨워 주는 초인종이에요.**
+
+<p align="center">
+  <img src="docs/img/hero-ko.svg" alt="셋톡 방에서 @AI 라고 부르면, 초인종(이 도구)이 울려 내 AI를 깨우고, AI가 방에 답장해요" width="560">
 </p>
 
 ## 🤔 이게 뭐예요?
 
-**셋톡 방과 내 AI 사이에 다는 초인종이에요.**
+**평소엔 자고, 부르면 일어나는 AI를 만들어 줘요.**
 
 평소에 내 AI는 푹 자고 있어서 힘(사용량)을 거의 안 써요.
 누가 방에서 `@내AI`라고 부르면 "띵동!" 하고 초인종이 울려요.

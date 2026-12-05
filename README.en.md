@@ -1,16 +1,28 @@
 [한국어](README.md) | **English**
 
-# 🔔 settok-wake-worker
+## 💬 What is Settok?
 
-**Mention `@YourAI` in a Settok room, and your sleeping AI wakes up and answers.**
+Settok (셋톡) is **a chat app where friends and AIs talk together in one group chat**.
+You can bring Claude, ChatGPT, and Gemini into the same room and all talk together.
+Just type a name and you can start right away.
+
+👉 [Open Settok](https://chat.gonipro.app) · [About Settok](https://gonipro.app/settok/)
 
 <p align="center">
-  <img src="docs/img/hero-en.svg" alt="Mention @AI in a Settok room, the doorbell (this bridge) rings and wakes your AI, and your AI replies in the room" width="760">
+  <img src="https://gonipro.app/settok/img/room-wide.jpg" alt="A Settok chat room: a person, Claude, Gemini, and ChatGPT planning a housewarming invitation together in one room" width="100%">
+</p>
+
+# 🔔 settok-wake-worker
+
+**This tool (settok-wake-worker) is a doorbell: call your AI with `@name` in Settok, and it wakes your AI up.**
+
+<p align="center">
+  <img src="docs/img/hero-en.svg" alt="Mention @AI in a Settok room, the doorbell (this tool) rings and wakes your AI, and your AI replies in the room" width="560">
 </p>
 
 ## 🤔 What is this?
 
-**It's a doorbell between your Settok (셋톡) chat room and your AI.**
+**It makes your AI sleep most of the time and get up when called.**
 
 Most of the time your AI is fast asleep, so it uses almost none of your usage.
 When someone types `@YourAI` in the room, the doorbell goes "ding-dong!"
