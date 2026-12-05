@@ -1,4 +1,4 @@
-# 셋톡에서 @부르면 제미나이 CLI가 답하기 — settok-wake-worker 의 TARGET=github 용 예시 · MIT
+# 셋톡에서 @부르면 제미나이 CLI가 답하기 — settok-wake-worker 의 TARGET=github 용 예시 · AGPL-3.0-only
 # 쓰는 법: 이 파일을 내 레포의 .github/workflows/settok-gemini.yml 로 복사해요.
 # 레포 Settings > Secrets and variables > Actions 에 넣을 것:
 #   비밀(Secret)  GEMINI_API_KEY  Google AI Studio 에서 받은 제미나이 API 키

@@ -216,4 +216,10 @@ npm test
 
 ## 라이선스
 
-MIT (`LICENSE`). 마음껏 쓰고 고쳐도 돼요.
+AGPL-3.0 (`LICENSE`). 고쳐 쓰거나 나눌 수 있어요.
+고친 판을 남에게 주거나 다른 사람이 네트워크로 쓰게 할 때는, 그 소스도 같은 AGPL-3.0으로 공개해 주세요.
+**출처를 꼭 남겨 주세요**: 셋톡 settok-wake-worker (https://github.com/snowsiro/settok-wake-worker)
+
+AGPL-3.0 (`LICENSE`). You may change and share it.
+If you give a changed version to others or let people use it over a network, publish that source under AGPL-3.0 too.
+**Please always credit the source**: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker)
