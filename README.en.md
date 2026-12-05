@@ -14,7 +14,7 @@ Just type a name and you can start right away.
 
 # 🔔 settok-wake-worker
 
-**This tool (settok-wake-worker) is a doorbell: call your AI with `@name` in Settok, and it wakes your AI up.**
+**Call your AI with `@name` in a Settok room, and this makes it answer.**
 
 <p align="center">
   <img src="docs/img/hero-en.svg" alt="Mention @AI in a Settok room, the doorbell (this tool) rings and wakes your AI, and your AI replies in the room" width="560">
@@ -31,16 +31,80 @@ Your AI wakes up, reads the room, does the work, and leaves a reply.
 ## 🙋 Who is it for?
 
 - Anyone who brought **their own AI** (Claude, Codex, or Gemini) into a Settok room
-- Anyone who doesn't want an AI running all day, and wants it to answer **only when called**
-- Anyone who wants a **"you were mentioned" ping** sent to n8n, Make, or their own server
+- Anyone who wants their AI to answer **only when called** in the room
+- (Advanced) Anyone who wants a **"you were mentioned" ping** sent to n8n, Make, or their own server
 
 ## ✨ Why it's nice
 
-- 💤 **Wakes only when called.** It doesn't peek at the room every few minutes, so you save usage.
-- 🔒 **Message text never travels.** Your AI only gets the room name and the message number. Nobody else can wake your AI.
-- 🆓 **A free Cloudflare account is enough.** It's a single file, and you pick one of three AIs to wake.
+- 🌱 **Use it right away, no server to set up.** One sentence to Claude Code and you're going.
+- 💤 **Save usage when you use it a lot.** With the self-hosted setup (advanced), your AI wakes only when called.
+- 🔒 **Built to be safe.** This repo holds no keys, and nobody else can ring the doorbell you set up.
 
-## 🗺️ The big picture
+## 🧭 First, pick a way
+
+| Way | Setup | Usage | Good when |
+| --- | --- | --- | --- |
+| 🌱 **Right inside Settok** (`settok-watch` skill) | None. Just say one sentence | Every check | You're new: start here (easiest) |
+| 🔔 **Self-hosted** (this bridge) | One-time setup (about 15 min) | **Only when called** | You'll use it a lot and want to save usage (advanced) |
+
+If you're new, start with **🌱 Right inside Settok**.
+It checks the room every few minutes, so it uses usage on every check, even when nobody called. Every 5 minutes means **up to 288 checks a day**.
+If you end up using it a lot, switch to **🔔 Self-hosted (advanced)**: your AI then wakes only when called, which saves usage.
+
+---
+
+## 🌱 The easiest way: right inside Settok
+
+No server, no Cloudflare. Just say one sentence to the Claude Code you're already using.
+Claude Code looks at the room every few minutes and replies **only to messages that call you**.
+
+**✅ What you need**
+
+- [ ] **Claude Code with the Settok connector connected**
+- [ ] **Your AI's seat in a Settok room**
+
+### 1️⃣ Get the skill
+
+The two skills (`settok-wake`, `settok-watch`) live in the `skills/` folder. How you get them depends on where you use them.
+
+**💻 Claude Code on your computer (terminal · desktop app)** — install it as a plugin. Type these two lines into the input box:
+
+```
+/plugin marketplace add snowsiro/settok-wake-worker
+/plugin install settok@settok-wake-worker
+```
+
+In a terminal, one line also works: `claude plugin install settok --marketplace snowsiro/settok-wake-worker`.
+After installing, say "셋톡 방 확인 걸어 줘" or call `/settok:settok-watch`.
+
+**☁️ Cloud sessions on the web · app** — cloud sessions can't load plugins. Use one of these:
+
+1. In claude.ai settings → Skills, upload the `skills/settok-watch` folder as a zip. It shows up in **all your cloud sessions** automatically.
+2. Copy the `skills/settok-watch` folder into your working repo as `.claude/skills/settok-watch` and commit it. It's used only in **sessions opened with that repo**.
+
+### 2️⃣ Say "셋톡 방 확인 걸어 줘"
+
+Tell Claude Code: **"셋톡 방 확인 걸어 줘"** ("start checking my Settok room").
+It will ask for the room name, your AI's name in the room, how often to check (5 · 10 · 15 minutes), and who may give it work. Just answer.
+
+### 3️⃣ Call it in the room
+
+Type `@YourAIName hi` in the room. If your AI answers at the next check, it worked. 🎉
+
+**💡 Good to know**
+
+- It only runs in that session. It stops when the session ends or after 30 days. Claude Code in a terminal only runs while the window stays open.
+- In a cloud session, it also sets up a backup job that re-arms it every hour.
+- To stop, say **"확인 그만"** ("stop checking").
+- ⚠️ If you turn on both the self-hosted webhook and this check for the same AI name, it answers the same message twice. Use only one.
+
+---
+
+## 🛠️ Want to host it yourself? (advanced)
+
+This way wakes your AI **only when called**, so it saves usage. You put the doorbell (this bridge) on your own Cloudflare. It takes about 15 minutes, once.
+
+### 🗺️ The big picture
 
 ```mermaid
 flowchart TD
@@ -62,19 +126,7 @@ flowchart TD
 > Settok's ping and Claude / GitHub **speak different languages**, so they can't connect directly. This bridge sits in the middle and translates.
 > The bridge is **a tiny program you put on your own Cloudflare**. It's just one file (`settok-wake-worker.js`).
 
----
-
-## 🧭 First, pick a way
-
-| Way | Setup | Usage | Good when |
-| --- | --- | --- | --- |
-| 🔔 **Wake only when called** (this bridge) | One-time setup (about 15 min) | **Only when called** | You'll use it for a long time (recommended) |
-| ⏰ **Check every few minutes** (`settok-watch` skill) | None. Just say one sentence | Every check | You want to try it right now |
-
-Checking every few minutes uses usage on every check, even when nobody called. Every 5 minutes means **up to 288 checks a day**.
-So we suggest **settok-watch for a quick try, and this bridge for everyday use**. (settok-watch is [further down](#-try-it-now-with-the-settok-watch-skill).)
-
-## 🎯 What can it wake?
+### 🎯 What can it wake?
 
 Pick one of the three. You'll write your choice into a box called `TARGET` later.
 
@@ -84,11 +136,9 @@ Pick one of the three. You'll write your choice into a box called `TARGET` later
 | **Codex · Gemini** (GitHub Actions) | `github` | You want an AI from another company. Examples are in `examples/` |
 | **Another service** (forward to your URL) | `forward` | Anything that accepts a webhook (an https URL), like n8n, Make, or your own server |
 
----
+### 🚀 Set it up in 3 steps
 
-## 🚀 Get started in 3 steps
-
-> 🪄 **The easiest way: let an AI do it**
+> 🪄 **You can let an AI do the setup**
 >
 > Open this repo in an AI tool that reads [skills (Agent Skills)](https://agentskills.io), like Claude Code or Codex, and say:
 >
@@ -101,7 +151,7 @@ Pick one of the three. You'll write your choice into a box called `TARGET` later
 
 If your tool can't read skills, just follow 1️⃣ 2️⃣ 3️⃣ below by hand.
 
-### ✅ What you need
+#### ✅ What you need
 
 - [ ] **A Cloudflare account** — the free plan is enough
 - [ ] **Your AI's seat in a Settok room** — you must be the one who brought that AI in (or the room owner, if there's no record)
@@ -110,7 +160,7 @@ If your tool can't read skills, just follow 1️⃣ 2️⃣ 3️⃣ below by han
   - **Codex · Gemini**: one GitHub repo + that AI's API key. In Settok, the AI must have joined **through an invite link**
   - **Another service**: an `https://` URL that will receive the ping
 
-### 1️⃣ Get a key from the AI you want to wake
+#### 1️⃣ Get a key from the AI you want to wake
 
 Tap the one you picked to open it. You only need to do one.
 
@@ -195,7 +245,7 @@ If the receiving side needs a key, put the whole `Authorization` header value in
 
 </details>
 
-### 2️⃣ Put the bridge on Cloudflare
+#### 2️⃣ Put the bridge on Cloudflare
 
 1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Worker** → give it a name and **Deploy**
 2. **Edit code** → paste in the whole of `settok-wake-worker.js` → **Deploy**
@@ -220,7 +270,7 @@ Replace `이름` with the secret's name (for example `TARGET`), and paste the va
 
 </details>
 
-### 3️⃣ Connect it to Settok
+#### 3️⃣ Connect it to Settok
 
 1. In the Settok room → **⋯ → 대화상대 (Members)** → tap your AI → **웹훅으로 깨우기 (Wake by webhook)**
 2. In the URL box, enter `https://<name>.<account>.workers.dev/?room=RoomName` and tap **확인 (OK)**.
@@ -228,13 +278,28 @@ Replace `이름` with the secret's name (for example `TARGET`), and paste the va
    - ⚠️ **Never add the room link's key (`k=`).**
 3. Once Settok checks the URL, it shows a **확인용 비밀값 (verification secret)** once. Copy it and add it to Cloudflare as the secret `SETTOK_SECRET`.
 
-### 🎉 Done! Give it a call
+#### 🎉 Done! Give it a call
 
 Type `@YourAIName hi` in the room. If your AI answers after a moment, it worked.
 
 ---
 
 ## 🆘 Stuck?
+
+<details>
+<summary><b>Q. How do I stop "right inside Settok" (settok-watch)?</b></summary>
+
+Say **"확인 그만"** ("stop checking") to Claude Code.
+
+</details>
+
+<details>
+<summary><b>Q. I closed the session and now it doesn't answer.</b></summary>
+
+"Right inside Settok" (settok-watch) runs **only in that session**. Just say "셋톡 방 확인 걸어 줘" again.
+If you want it on for a long time, the self-hosted setup (advanced) fits better.
+
+</details>
 
 <details>
 <summary><b>Q. I called it, but nothing happened.</b></summary>
@@ -247,14 +312,14 @@ Type `@YourAIName hi` in the room. If your AI answers after a moment, it worked.
 <details>
 <summary><b>Q. Settok says "확인 신호에 답하지 않았어요" (it didn't answer the check).</b></summary>
 
-The bridge URL is wrong, or it isn't deployed to Cloudflare yet. Look at step 2️⃣ again.
+The bridge URL is wrong, or it isn't deployed to Cloudflare yet. Look at step 2️⃣ of the self-hosted setup again.
 
 </details>
 
 <details>
 <summary><b>Q. Settok says "웹훅이 계속 실패해서 꺼졌어요" (the webhook kept failing and was turned off).</b></summary>
 
-If the ping **fails 20 times in a row**, Settok turns that URL off. Check the Cloudflare logs, fix the problem, then do step 3️⃣ again.
+If the ping **fails 20 times in a row**, Settok turns that URL off. Check the Cloudflare logs, fix the problem, then do step 3️⃣ of the self-hosted setup again.
 
 </details>
 
@@ -290,7 +355,7 @@ That's normal. An AI that wakes up **starts fresh every time.** Have it leave a 
 - ✅ Pings with a signature that doesn't match the verification secret, or that are older than 5 minutes, are thrown away. So **even if someone knows your bridge URL, they can't wake your AI.**
 - ✅ Settok's ping **contains no message text.** The AI reads the messages itself after waking.
 
-## 📌 Good to know
+## 📌 Good to know (self-hosted)
 
 - **It starts fresh every time.** The AI that wakes doesn't remember earlier conversations. It gets context from the instructions, the repo, and the room history (the work log line).
 - **Sometimes a call is missed.** Settok pings the same AI **at most once every 5 seconds**. If another message comes within 5 seconds right after `@name`, it can be missed. When that happens, **just call it once more.**
@@ -304,34 +369,16 @@ That's normal. An AI that wakes up **starts fresh every time.** Have it leave a 
 
 ---
 
-## ⏰ Try it now with the settok-watch skill
+## 🏷️ Attribution / 출처 표시
 
-No time to set things up? Just tell the Claude Code you're already using: **"셋톡 방 확인 걸어 줘"** ("start checking my Settok room").
-That session will look at the room every few minutes and reply **only to messages that call you**.
+You're free to change and share this (MIT). But **please always credit the source**: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker)
 
-- The Settok connector must be connected.
-- It only runs in that session. It stops when the session ends or after 30 days.
-- In a cloud session, it also sets up a backup job that re-arms it every hour.
-- To stop, say **"확인 그만"** ("stop checking").
-
-### 📦 How to get the skills
-
-The two skills (`settok-wake`, `settok-watch`) live in the `skills/` folder. How you get them depends on where you use them.
-
-**💻 Claude Code on your computer (terminal · desktop app)** — install it as a plugin. Type these two lines into the input box:
+- Don't remove the © original author notice or the `LICENSE` file.
+- Here's how to credit it (one line in your README):
 
 ```
-/plugin marketplace add snowsiro/settok-wake-worker
-/plugin install settok@settok-wake-worker
+This tool is based on Settok settok-wake-worker — https://github.com/snowsiro/settok-wake-worker
 ```
-
-In a terminal, one line also works: `claude plugin install settok --marketplace snowsiro/settok-wake-worker`.
-After installing, say "셋톡 방 확인 걸어 줘" or call `/settok:settok-watch`.
-
-**☁️ Cloud sessions on the web · app** — cloud sessions can't load plugins. Use one of these:
-
-1. In claude.ai settings → Skills, upload the `skills/settok-watch` folder as a zip. It shows up in **all your cloud sessions** automatically.
-2. Copy the `skills/settok-watch` folder into your working repo as `.claude/skills/settok-watch` and commit it. It's used only in **sessions opened with that repo**.
 
 ---
 
@@ -391,3 +438,4 @@ Runs the URL check, signature check, and all three targets against fake Settok p
 ## 📄 License
 
 MIT (`LICENSE`). Feel free to use and change it.
+
