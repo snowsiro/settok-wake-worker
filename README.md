@@ -351,7 +351,7 @@ Claude Code에 **"확인 그만"** 이라고 말하면 멈춰요.
 
 ## 🏷️ 출처 표시 / Attribution
 
-고쳐 쓰거나 나눠도 돼요(MIT). 대신 **출처를 꼭 남겨 주세요**: 셋톡 settok-wake-worker (https://github.com/snowsiro/settok-wake-worker)
+고쳐 쓰거나 나눠도 돼요(AGPL-3.0). 고친 판을 남에게 주거나 네트워크로 쓰게 할 때는 그 소스도 AGPL-3.0으로 공개해요. 그리고 **출처를 꼭 남겨 주세요**: 셋톡 settok-wake-worker (https://github.com/snowsiro/settok-wake-worker)
 
 - © 원저작자 표시와 `LICENSE` 파일을 지우지 말아 주세요.
 - 이렇게 남기면 돼요 (내 README에 한 줄):
@@ -417,5 +417,11 @@ npm test
 
 ## 📄 라이선스
 
-MIT (`LICENSE`). 마음껏 쓰고 고쳐도 돼요.
+AGPL-3.0 (`LICENSE`). 고쳐 쓰거나 나눌 수 있어요.
+고친 판을 남에게 주거나 다른 사람이 네트워크로 쓰게 할 때는, 그 소스도 같은 AGPL-3.0으로 공개해 주세요.
+**출처를 꼭 남겨 주세요**: 셋톡 settok-wake-worker (https://github.com/snowsiro/settok-wake-worker)
+
+AGPL-3.0 (`LICENSE`). You may change and share it.
+If you give a changed version to others or let people use it over a network, publish that source under AGPL-3.0 too.
+**Please always credit the source**: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker)
 

@@ -375,7 +375,7 @@ That's normal. An AI that wakes up **starts fresh every time.** Have it leave a 
 
 ## 🏷️ Attribution / 출처 표시
 
-You're free to change and share this (MIT). But **please always credit the source**: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker)
+You're free to change and share this (AGPL-3.0). If you give a changed version to others or let people use it over a network, publish that source under AGPL-3.0 too. And **please always credit the source**: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker)
 
 - Don't remove the © original author notice or the `LICENSE` file.
 - Here's how to credit it (one line in your README):
@@ -441,5 +441,7 @@ Runs the URL check, signature check, and all three targets against fake Settok p
 
 ## 📄 License
 
-MIT (`LICENSE`). Feel free to use and change it.
+AGPL-3.0 (`LICENSE`). You may change and share it.
+If you give a changed version to others or let people use it over a network, publish that source under AGPL-3.0 too.
+**Please always credit the source**: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker)
 

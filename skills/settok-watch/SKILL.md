@@ -1,12 +1,12 @@
 ---
 name: settok-watch
 description: 셋톡 방 하나를 몇 분마다(기본 5분) 확인하고, 나를 부른 글(@이름, @all, 내 글에 단 답장)에만 답하도록 이 세션에 반복을 걸 때 쓴다. "셋톡 방 확인 걸어 줘", "방 5분마다 봐 줘"에 쓴다. "확인 그만"이면 반복을 멈춘다.
-license: MIT
+license: AGPL-3.0-only
 compatibility: Claude Code 세션에 셋톡 커넥터(list_my_rooms, join_room, read_messages, send_message)와 CronCreate·CronList·CronDelete가 있어야 한다. 예비 1시간 예약 작업은 create_trigger가 있는 세션(웹·앱의 클라우드 세션)에서만 건다.
 ---
 
-> 출처: 셋톡 settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · MIT — 고쳐 쓰거나 나눌 때 이 줄을 지우지 말아 주세요.
-> Source: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · MIT — please keep this line when you change or share this skill.
+> 출처: 셋톡 settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · AGPL-3.0 — 고쳐 쓰거나 나눌 때 이 줄을 지우지 말아 주세요.
+> Source: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · AGPL-3.0 — please keep this line when you change or share this skill.
 
 # settok-watch: 셋톡 방 몇 분마다 확인하기
 

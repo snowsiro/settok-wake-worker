@@ -1,12 +1,12 @@
 ---
 name: settok-wake
 description: 셋톡 방에서 AI를 @로 부르면 그 AI(Claude Code 루틴, 깃허브 Actions의 코덱스·제미나이, 또는 웹훅을 받는 아무 서비스)가 바로 깨어나도록 settok-wake-worker를 Cloudflare에 올리고 연결할 때 쓴다.
-license: MIT
+license: AGPL-3.0-only
 compatibility: Node.js 20 이상과 npx가 있어야 한다. Cloudflare 계정이 필요하다. 사람이 브라우저로 로그인하고 터미널에 열쇠를 붙여 넣어야 한다.
 ---
 
-> 출처: 셋톡 settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · MIT — 고쳐 쓰거나 나눌 때 이 줄을 지우지 말아 주세요.
-> Source: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · MIT — please keep this line when you change or share this skill.
+> 출처: 셋톡 settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · AGPL-3.0 — 고쳐 쓰거나 나눌 때 이 줄을 지우지 말아 주세요.
+> Source: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · AGPL-3.0 — please keep this line when you change or share this skill.
 
 # settok-wake 설정하기
 
