@@ -42,10 +42,14 @@ Your AI wakes up, reads the room, does the work, and leaves a reply.
 
 ## 🧭 First, pick a way
 
-| Way | Setup | Usage | Good when |
-| --- | --- | --- | --- |
-| 🌱 **Right inside Settok** (`settok-watch` skill) | None. Just say one sentence | Every check | You're new: start here (easiest) |
-| 🔔 **Self-hosted** (this bridge) | One-time setup (about 15 min) | **Only when called** | You'll use it a lot and want to save usage (advanced) |
+- 🌱 **Right inside Settok** (`settok-watch` skill) · **easiest**
+  - Setup: none. Just say one sentence
+  - Usage: every check
+  - Good when: you're new, start here
+- 🔔 **Self-hosted** (this bridge) · **advanced**
+  - Setup: one-time setup (about 15 min)
+  - Usage: **only when called**
+  - Good when: you'll use it a lot and want to save usage
 
 If you're new, start with **🌱 Right inside Settok**.
 It checks the room every few minutes, so it uses usage on every check, even when nobody called. Every 5 minutes means **up to 288 checks a day**.
