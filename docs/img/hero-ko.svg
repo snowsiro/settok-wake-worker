@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img" aria-label="셋톡 방에서 @AI 라고 부르면, 초인종(이 도구)이 울려 내 AI를 깨우고, AI가 방에 답장해요">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B5BD6"/></marker>
+    <marker id="ahy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#D99A14"/></marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; font-weight: 800; }
+    .t { font-size: 36px; fill: #2B2D42; }
+    .r { font-size: 32px; fill: #B07A06; }
+  </style>
+  <rect x="1" y="1" width="598" height="328" rx="24" fill="#F7F7FC" stroke="#E4E5F0" stroke-width="2"/>
+  <text class="t" x="100" y="54" text-anchor="middle">셋톡 방</text>
+  <text class="t" x="300" y="54" text-anchor="middle">초인종</text>
+  <text class="t" x="500" y="54" text-anchor="middle">내 AI</text>
+
+  <!-- chat room -->
+  <rect x="22" y="80" width="156" height="140" rx="16" fill="#FFFFFF" stroke="#D6D8E6" stroke-width="2.5"/>
+  <rect x="38" y="98" width="70" height="16" rx="8" fill="#EEF0F5"/>
+  <rect x="38" y="124" width="108" height="34" rx="17" fill="#5B5BD6"/>
+  <text x="56" y="149" font-size="22" fill="#FFFFFF">@AI</text>
+  <rect x="76" y="170" width="88" height="36" rx="13" fill="#FFF4D6" stroke="#F5C04A" stroke-width="2.5"/>
+  <rect x="88" y="181" width="48" height="6" rx="3" fill="#E9B949"/>
+  <rect x="88" y="192" width="64" height="6" rx="3" fill="#F2D488"/>
+
+  <line x1="188" y1="150" x2="240" y2="150" stroke="#5B5BD6" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+
+  <!-- bell -->
+  <g transform="translate(-140,4)">
+    <path d="M394 122 q-10 22 0 44" fill="none" stroke="#5B5BD6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M486 122 q10 22 0 44" fill="none" stroke="#5B5BD6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="440" cy="98" r="6" fill="#2B2D42"/>
+    <path d="M440 104 c-24 0 -38 19 -38 42 v20 l-12 14 h100 l-12 -14 v-20 c0 -23 -14 -42 -38 -42 z" fill="#FFE39A" stroke="#2B2D42" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="440" cy="190" r="8" fill="#2B2D42"/>
+  </g>
+
+  <line x1="360" y1="150" x2="412" y2="150" stroke="#5B5BD6" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+
+  <!-- AI robot -->
+  <g transform="translate(-190,4)">
+    <line x1="690" y1="92" x2="690" y2="74" stroke="#2B2D42" stroke-width="3.5"/>
+    <circle cx="690" cy="69" r="7" fill="#F5C04A" stroke="#2B2D42" stroke-width="3"/>
+    <rect x="626" y="92" width="128" height="108" rx="28" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3.5"/>
+    <circle cx="666" cy="140" r="10" fill="#2B2D42"/><circle cx="714" cy="140" r="10" fill="#2B2D42"/>
+    <circle cx="669" cy="137" r="3" fill="#FFFFFF"/><circle cx="717" cy="137" r="3" fill="#FFFFFF"/>
+    <path d="M672 166 q18 13 36 0" fill="none" stroke="#2B2D42" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="643" cy="163" r="7" fill="#FFD3DE"/><circle cx="737" cy="163" r="7" fill="#FFD3DE"/>
+    <path d="M766 114 l10 -4 M768 136 l12 0 M766 158 l10 4" stroke="#F5C04A" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <path d="M500 214 C 500 312, 170 312, 104 230" fill="none" stroke="#D99A14" stroke-width="4.5" stroke-dasharray="9 8" marker-end="url(#ahy)"/>
+  <text class="r" x="300" y="268" text-anchor="middle">답장</text>
+</svg>
