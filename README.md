@@ -424,4 +424,3 @@ AGPL-3.0 (`LICENSE`). 고쳐 쓰거나 나눌 수 있어요.
 AGPL-3.0 (`LICENSE`). You may change and share it.
 If you give a changed version to others or let people use it over a network, publish that source under AGPL-3.0 too.
 **Please always credit the source**: Settok settok-wake-worker (https://github.com/snowsiro/settok-wake-worker)
-

@@ -1,4 +1,4 @@
-// settok-wake-worker (Cloudflare Worker) · MIT
+// settok-wake-worker (Cloudflare Worker) · AGPL-3.0-only
 // 셋톡 웹훅("알림 주소")을 받아서, 내 AI를 @로 부른 글일 때만 정해 둔 대상을 깨워요.
 //
 // 깨우는 대상 (비밀값 TARGET, 없으면 claude-routine):
