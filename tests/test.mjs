@@ -80,7 +80,7 @@ await t("셋톡이 실어 보낸 room_id·ai_name 을 넘김 (모양이 맞을 �
 });
 
 // live-listen 도우미: 바깥으로 보내지 않고 모양만 확인
-const { signalOf, ticket } = await import("../scripts/live-listen.mjs");
+const { signalOf, ticket, isMain } = await import("../scripts/live-listen.mjs");
 await t("live-listen: 부른 글 신호만 넘기고 모양이 틀리면 버림", async () => {
   assert.deepEqual(signalOf('{"t":"call","mx":7,"me":"클로드","by":"h","lt":1,"room_id":"r_1"}'), { from: "settok-live", message_id: 7, ai_name: "클로드", by: "h", room_id: "r_1" });
   assert.deepEqual(signalOf('{"t":"call","mx":7,"me":"클로드","room_id":"x/y"}'), { from: "settok-live", message_id: 7, ai_name: "클로드", by: "h" });
@@ -96,5 +96,26 @@ await t("live-listen: 입장권은 열쇠를 헤더로만, 꺼져 있으면 멈�
   assert.ok((await ticket("https://s.example", "K", f(404, {}))).stop);
   assert.ok((await ticket("https://s.example", "K", f(403, { error: "x" }))).stop);
   assert.ok((await ticket("https://s.example", "K", f(503, {}))).retry);
+});
+await t("live-listen: 한글·띄어쓰기·바로가기 폴더에서 직접 실행해도 켜짐", async () => {
+  const { mkdtempSync, copyFileSync, symlinkSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { pathToFileURL } = await import("node:url");
+  const { spawnSync } = await import("node:child_process");
+  const dir = mkdtempSync(join(tmpdir(), "셋톡 도우미 "));
+  try {
+    const f = join(dir, "live-listen.mjs"); copyFileSync(new URL("../scripts/live-listen.mjs", import.meta.url), f);
+    const link = join(dir, "바로 가기.mjs"); symlinkSync(f, link);
+    assert.equal(isMain(pathToFileURL(f).href, f), true);
+    assert.equal(isMain(pathToFileURL(f).href, link), true);
+    assert.equal(isMain(pathToFileURL(f).href, join(dir, "없음.mjs")), false);
+    assert.equal(isMain(pathToFileURL(f).href, undefined), false);
+    // 열쇠 없이 직접 실행 → main()이 돌아 안내를 찍고 2로 끝나야 함 (예전엔 말없이 0으로 끝남)
+    for (const p of [f, link]) {
+      const r = spawnSync(process.execPath, [p], { env: { ...process.env, SETTOK_KEY: "" }, encoding: "utf8" });
+      assert.equal(r.status, 2); assert.match(r.stderr, /SETTOK_KEY/);
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 console.log(`\n${n}개 모두 통과`);

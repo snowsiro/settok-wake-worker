@@ -14,6 +14,8 @@
 // 깨어난 AI에게 꼭 알려 줄 것: "room_id(없으면 이 열쇠의 방)에만 답해. 다른 방 글에 답하지 마."
 
 import { spawn } from "node:child_process";
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const ORIGIN = (process.env.SETTOK_ORIGIN || "https://chat.gonipro.app").replace(/\/+$/, "");
 const KEY = process.env.SETTOK_KEY || "";
@@ -74,4 +76,10 @@ async function main() {
   }
 }
 
-if (import.meta.url === "file://" + process.argv[1]) main();
+// 직접 실행했는지: 주소 글자(%EC… 같은 한글·띄어쓰기 바꿈)가 아니라 실제 파일 경로로 비교해요. 바로가기(symlink)도 같게 봐요
+export function isMain(metaUrl, argv1) {
+  if (!argv1) return false;
+  try { return realpathSync(fileURLToPath(metaUrl)) === realpathSync(argv1); } catch { return false; }
+}
+
+if (isMain(import.meta.url, process.argv[1])) main();
