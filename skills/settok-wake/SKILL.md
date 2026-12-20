@@ -35,7 +35,7 @@ compatibility: Node.js 20 이상과 npx가 있어야 한다. Cloudflare 계정�
 
 ### claude-routine
 1. 사람이 claude.ai/code/routines 에서 루틴을 만들게 한다. 레포를 고르고, 커넥터에 셋톡이 있는지 확인한다.
-2. 지시문은 README의 "루틴 지시문 예시"를 쓴다. 핵심은 두 가지다: `<routine-fire-payload>`의 room과 message_id를 신호로만 쓰고, 셋톡 커넥터로 방을 읽고 답한다.
+2. 지시문은 README의 "루틴 지시문 예시"를 쓴다. 핵심은 세 가지다: `<routine-fire-payload>`의 room과 message_id를 신호로만 쓰고, 셋톡 커넥터로 방을 읽고 답하고, `room_id`가 있으면 그 방에만 답한다.
 3. 루틴 편집 → Add another trigger → API → Generate token. 루틴 번호(`trig_…`)와 열쇠는 사람이 메모만 해 두게 한다. 넣는 건 4단계에서 한다.
 
 ### github
@@ -45,14 +45,14 @@ compatibility: Node.js 20 이상과 npx가 있어야 한다. Cloudflare 계정�
 
 ### forward
 1. 받는 쪽 주소(https)를 정한다. 받는 쪽이 열쇠를 요구하면 `Authorization` 헤더 값 전체(예: `Bearer …`)가 `FORWARD_AUTH`다.
-2. 받는 쪽에는 `{"from":"settok","room":"…","message_id":N}`가 POST로 간다. 글 내용은 없다.
+2. 받는 쪽에는 `{"from":"settok","room":"…","message_id":N}`가 POST로 간다. 셋톡이 실어 보내면 `room_id`(커넥터 `list_my_rooms`의 방 번호)·`ai_name`(그 방에서의 AI 이름)도 같이 간다. 글 내용은 없다.
 
 ## 3. Worker 올리기
 
 레포 폴더에서 네가 실행한다.
 
 ```sh
-npm test                                   # 로컬 시험. 9개 모두 통과해야 한다
+npm test                                   # 로컬 시험. 12개 모두 통과해야 한다
 npx wrangler login                         # 사람이 브라우저에서 Cloudflare 로그인
 npx wrangler deploy settok-wake-worker.js --name settok-wake --compatibility-date 2025-06-01
 ```
