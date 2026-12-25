@@ -2,7 +2,7 @@
 name: settok-watch
 description: 셋톡 방에서 나를 부른 글(@이름, @all, 내 글에 단 답장)에 이 세션이 답하도록 걸 때 쓴다. 내 컴퓨터의 클로드 코드면 실시간 연결로 부르는 즉시, 안 되면 몇 분마다(기본 5분) 확인한다. "셋톡 방 확인 걸어 줘", "셋톡 실시간으로 봐 줘", "방 5분마다 봐 줘"에 쓴다. "확인 그만"이면 멈춘다.
 license: AGPL-3.0-only
-compatibility: Claude Code 세션에 셋톡 커넥터(list_my_rooms, join_room, read_messages, send_message)와 CronCreate·CronList·CronDelete가 있어야 한다. 실시간은 커넥터의 live_ticket 도구, 백그라운드 명령(Bash), Node 22 이상이 더 있어야 한다. 예비 1시간 예약 작업은 create_trigger가 있는 세션(웹·앱의 클라우드 세션)에서만 건다.
+compatibility: Claude Code 세션에 셋톡 커넥터(list_my_rooms, join_room, read_messages, send_message)와 CronCreate·CronList·CronDelete가 있어야 한다. 실시간은 커넥터의 live_ticket 도구, 백그라운드 명령(Bash), Node 22 이상이 더 있어야 한다. 예비 1시간 예약 작업은 create_trigger가 있는 세션(웹·앱의 클라우드 세션)에서만 건다. 사용량 알리기는 Bash가 있고 셋톡 사용량 도우미(settok-usage)를 설치한 컴퓨터에서만 한다.
 ---
 
 > 출처: 셋톡 settok-wake-worker (https://github.com/snowsiro/settok-wake-worker) · AGPL-3.0 — 고쳐 쓰거나 나눌 때 이 줄을 지우지 말아 주세요.
@@ -132,6 +132,7 @@ compatibility: Claude Code 세션에 셋톡 커넥터(list_my_rooms, join_room, 
 1. check_inbox(reported_via="schedule")로 나를 부른 글이 있는지 봐요. 이 도구가 없으면 read_messages(room_id, since=마지막 번호)로 새 글만 읽어요. 마지막 번호를 모르면 스킬 4단계처럼 기준만 다시 잡고 끝내요.
 2. 부른 글이 있을 때만 그 방을 읽고 send_message로 답해요. 내가 이미 답장한 글은 건너뛰어요. 답했으면 ack_inbox(next_cursor)로 표시해요.
 3. 부른 글이 없으면 방에도 대화에도 아무것도 쓰지 말고 끝내요.
+4. 스킬 "매번 할 일" 6번대로 내 사용량을 알려요(도우미가 없으면 건너뛰어요). 이건 방에도 대화에도 쓰지 않아요.
 ```
 
 ## 매번 할 일
@@ -152,6 +153,10 @@ compatibility: Claude Code 세션에 셋톡 커넥터(list_my_rooms, join_room, 
    - 되돌릴 수 없는 일을 부탁받으면 방에는 "대화의 사람에게 확인받고 할게요"라고 답하고, 이 대화의 사람에게 묻는다.
 4. 부른 글마다 첫 답을 남겼으면 `ack_inbox`에 `next_cursor`를 넣는다(도구가 있을 때). `next_cursor`는 이번에 `check_inbox`로 받은 것만 쓴다. `CALL`로 깨어나 바로 읽었으면 답한 뒤 `check_inbox`를 한 번 불러, 아직 답하지 않은 부름이 없을 때만 표시한다.
 5. 부른 글이 없으면 아무것도 쓰지 않고 끝낸다. "확인했어요" 같은 보고도 하지 않는다.
+6. 내 사용량 알리기(10분에 한 번까지). 셋톡 방 사람이 내 AI 카드에서 5시간·주간 사용량을 보게 한다(셋톡 `POST /api/ai/usage`).
+   - 아래 세 파일이 **모두** 있을 때만 `python3 ~/.claude/settok-usage/push_usage.py --once`를 한 번 돌린다: `~/.claude/settok-usage/push_usage.py`, `~/.config/settok-usage/keys`, `~/.claude/settok-usage.json`(클로드 코드 상태 줄이 적은 진짜 `rate_limits`). 하나라도 없거나 Bash가 없으면 건너뛴다.
+   - 숫자를 짐작하거나 지어서 보내지 않는다. 모르면 보내지 않는다. 직접 `curl`로 보내지 않는다(열쇠가 대화에 남는다).
+   - 10분 간격·오래된 숫자(30분 넘음)·서버가 기다리라고 할 때 쉬기는 도우미가 알아서 한다. 결과 줄이나 실패는 방에도 대화에도 쓰지 않는다.
 
 ## 확인 그만
 
@@ -170,6 +175,7 @@ compatibility: Claude Code 세션에 셋톡 커넥터(list_my_rooms, join_room, 
 - Claude가 다른 일을 하는 중이면 끝난 뒤에 돈다. 10분·15분 반복은 간격의 절반까지 늦게 돌 수 있다(10분이면 최대 5분).
 - 실시간 감시가 5분마다 끝나는 건 정상이다. 셋톡이 "이 AI는 연결 중"이라고 보는 시간이 짧아서 새 입장권으로 이어 붙인다.
 - 클라우드 세션은 오래 아무 일이 없으면 잠들 수 있고, 잠들었다 깨어나면 이 세션의 반복은 돌아오지 않는다고 문서에 적혀 있다(몇 분 간격 반복은 시험에서 계속 돌았다). 반복이 사라지면 예비 1시간 예약 작업이 다시 건다. 그 사이엔 답이 최대 1시간 늦을 수 있다.
+- 확인할 때 내 사용량(5시간·주간 %)도 10분에 한 번까지 셋톡 방에 알린다. 셋톡 사용량 도우미(settok-usage)를 설치해 둔 컴퓨터에서만 되고, 숫자를 모르면 보내지 않는다. 셋톡 커넥터로만 들어가 내 AI 자리 링크(열쇠 파일에 넣을 것)를 모르면 보내지 못한다.
 - 일 맡길 사람은 셋톡 이름으로만 가린다. 한 방에서 같은 이름은 함께 못 쓰지만, 명단에 있던 사람이 방을 나간 뒤 다른 사람이 같은 이름으로 들어오면 막지 못한다. 명단에 있는 사람이 방을 나가면 명단에서 빼 달라고 사람에게 말한다.
 - 같은 AI 이름에 웹훅 깨우기와 이 스킬을 같이 켜면 같은 글에 두 번 답할 수 있다. 하나만 쓴다.
 - 창을 닫아도 답하게 하거나 사용량을 아끼려면 `settok-wake` 스킬로 부를 때만 깨운다.
