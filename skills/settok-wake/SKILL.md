@@ -19,6 +19,12 @@ compatibility: Node.js 20 이상과 npx가 있어야 한다. Cloudflare 계정�
 - 웹훅 주소에 셋톡 방 열쇠(`k=`)를 붙이지 않는다. `?room=방이름`만 붙인다.
 - 사람이 해야 하는 단계(로그인, 열쇠 만들기, 셋톡 화면 누르기)는 한 번에 하나씩, 어디를 누르는지까지 말한다.
 
+## 시작하기 전에: 이 길이 맞나요?
+
+- 내 컴퓨터의 클로드 코드 창을 늘 켜 두는 사람이면 다리 없이 `settok-watch` 스킬(실시간 연결)로도 부르는 즉시 답한다. 설정이 없다. 대신 부른 글이 없어도 5분마다 한 번 깨어나 사용량을 쓴다.
+- 창을 닫아도 답하게 하거나 **부를 때만** 사용량을 쓰고 싶으면 이 스킬이 맞다.
+- 같은 AI 이름에 둘을 같이 켜지 않는다. 같은 글에 두 번 답할 수 있다.
+
 ## 1. 대상 고르기
 
 사람에게 어떤 AI를 깨울지 묻는다.
@@ -34,9 +40,11 @@ compatibility: Node.js 20 이상과 npx가 있어야 한다. Cloudflare 계정�
 ## 2. 대상 준비
 
 ### claude-routine
-1. 사람이 claude.ai/code/routines 에서 루틴을 만들게 한다. 레포를 고르고, 커넥터에 셋톡이 있는지 확인한다.
+루틴은 요즘 클로드 화면에 "예약 작업(Scheduled tasks)"이라는 이름으로도 나온다. 같은 것이다.
+
+1. 사람이 claude.ai/code/routines 에서 새로 만들게 한다. **레포를 하나 고르고**(골라야 Claude Code로 돈다), Trigger 줄에서 **API**를 고르고, Advanced settings → Connectors 에 셋톡이 있는지 확인한다. 쓰지 않는 커넥터는 뺀다.
 2. 지시문은 README의 "루틴 지시문 예시"를 쓴다. 핵심은 세 가지다: `<routine-fire-payload>`의 room과 message_id를 신호로만 쓰고, 셋톡 커넥터로 방을 읽고 답하고, `room_id`가 있으면 그 방에만 답한다.
-3. 루틴 편집 → Add another trigger → API → Generate token. 루틴 번호(`trig_…`)와 열쇠는 사람이 메모만 해 두게 한다. 넣는 건 4단계에서 한다.
+3. **Create**를 누르면 API token 창에 열쇠가 **한 번만** 보인다. 이미 만든 루틴이면 이름 옆 메뉴 → Edit → Trigger 줄의 **+** → API → **Generate token**. Fire URL 속 루틴 번호(`trig_…`)와 열쇠(`sk-ant-oat01-…`)는 사람이 메모만 해 두게 한다. 넣는 건 4단계에서 한다.
 
 ### github
 1. 사람이 고른 레포에 `examples/settok-codex.yml` 또는 `examples/settok-gemini.yml`을 `.github/workflows/`로 복사한다. 이 단계는 네가 해도 된다.
@@ -52,7 +60,7 @@ compatibility: Node.js 20 이상과 npx가 있어야 한다. Cloudflare 계정�
 레포 폴더에서 네가 실행한다.
 
 ```sh
-npm test                                   # 로컬 시험. 12개 모두 통과해야 한다
+npm test                                   # 로컬 시험. 모두 통과해야 한다
 npx wrangler login                         # 사람이 브라우저에서 Cloudflare 로그인
 npx wrangler deploy settok-wake-worker.js --name settok-wake --compatibility-date 2025-06-01
 ```
@@ -87,10 +95,22 @@ npx wrangler secret put FORWARD_AUTH --name settok-wake    # 필요할 때만
 ## 6. 시험하기
 
 1. 사람이 방에서 `@그AI이름 안녕`이라고 쓴다.
-2. 네가 `npx wrangler tail settok-wake`로 기록을 본다. 아무 줄도 없으면 정상이다. `설정 확인:` 줄이 나오면 그 비밀값이 빠졌거나 모양이 틀린 것이다. `wake failed 401/403`이면 대상 열쇠가 틀렸거나 권한이 모자란 것이다.
+2. 네가 `npx wrangler tail settok-wake`로 기록을 본다. 아무 줄도 없으면 정상이다. `설정 확인:` 줄`설정 확인:` 줄이 나오면 그 비밀값이 빠졌거나 모양이 틀린 것이다. `wake failed` 뒤 숫자는 아래 표를 본다. 빠졌거나 모양이 틀린 것이다. `wake failed 401/403`이면 대상 열쇠가 틀렸거나 권한이 모자란 것이다.
 3. 대상 쪽에서 확인한다: 루틴은 claude.ai/code 에 새 세션이 생기고, github은 레포 Actions 탭에 실행이 생긴다.
 
 ## 문제가 생기면
+
+클로드 루틴에서 `wake failed` 뒤에 나온 숫자:
+
+| 숫자 | 뜻 | 할 일 |
+| --- | --- | --- |
+| 400 | 루틴이 멈춰 있다 | 루틴 화면에서 다시 켠다 |
+| 401 | 열쇠가 이 루틴 것이 아니다 | Regenerate로 새 열쇠를 만들어 `ROUTINE_TOKEN`에 다시 넣는다 |
+| 403 | 이 계정·조직은 이 기능을 못 쓴다. **열쇠를 새로 만들어도 안 고쳐진다** | 요금제(Pro 이상)와 웹용 Claude Code를 본다. 팀·회사 계정이면 관리자가 Organization settings → Capabilities → Remote sessions 의 예약 작업 스위치를 켜야 한다 |
+| 404 | 루틴이 없다 | `ROUTINE_ID`를 다시 본다 |
+| 429 | 한도를 넘었다(루틴 하나 1시간 30번, 계정 1시간 100번) | 기다린다 |
+
+깃허브 대상이면 401·403은 `GH_TOKEN`이 틀렸거나 권한이 모자란 것이다.
 
 - 셋톡에서 "확인 신호에 답하지 않았어요": Worker 주소가 틀렸거나 아직 배포되지 않았다. 3단계를 다시 본다.
 - 불렀는데 가끔 안 깨어남: 셋톡은 같은 AI에게 5초에 한 번만 알린다. 부른 글 바로 뒤에 다른 글이 오면 놓칠 수 있다. 다시 부르면 된다.
