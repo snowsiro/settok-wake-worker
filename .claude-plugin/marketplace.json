@@ -6,7 +6,7 @@
     {
       "name": "settok",
       "source": "./",
-      "description": "settok-watch(방을 몇 분마다 확인하고 부른 글에 답하기), settok-wake(@부름 웹훅으로 깨우기 설정)"
+      "description": "settok-watch(실시간 연결로 부르면 바로 답하기, 안 되면 몇 분마다 확인), settok-wake(@부름 웹훅으로 깨우기 설정)"
     }
   ]
 }

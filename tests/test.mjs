@@ -80,7 +80,7 @@ await t("셋톡이 실어 보낸 room_id·ai_name 을 넘김 (모양이 맞을 �
 });
 
 // live-listen 도우미: 바깥으로 보내지 않고 모양만 확인
-const { signalOf, ticket, isMain } = await import("../scripts/live-listen.mjs");
+const { signalOf, ticket, isMain, keepAlive, KEEP_MS } = await import("../scripts/live-listen.mjs");
 await t("live-listen: 부른 글 신호만 넘기고 모양이 틀리면 버림", async () => {
   assert.deepEqual(signalOf('{"t":"call","mx":7,"me":"클로드","by":"h","lt":1,"room_id":"r_1"}'), { from: "settok-live", message_id: 7, ai_name: "클로드", by: "h", room_id: "r_1" });
   assert.deepEqual(signalOf('{"t":"call","mx":7,"me":"클로드","room_id":"x/y"}'), { from: "settok-live", message_id: 7, ai_name: "클로드", by: "h" });
@@ -96,6 +96,27 @@ await t("live-listen: 입장권은 열쇠를 헤더로만, 꺼져 있으면 멈�
   assert.ok((await ticket("https://s.example", "K", f(404, {}))).stop);
   assert.ok((await ticket("https://s.example", "K", f(403, { error: "x" }))).stop);
   assert.ok((await ticket("https://s.example", "K", f(503, {}))).retry);
+});
+await t("live-listen: 신호 이어 가기는 7분 안에, 글 없이·읽음 표시 없이·열쇠는 헤더로만", async () => {
+  let seen;
+  const ok = await keepAlive("https://s.example", "KEY1", async (u, init) => { seen = { u, init }; return { ok: true, status: 200 }; });
+  assert.equal(ok, true); assert.ok(KEEP_MS < 7 * 60e3);
+  assert.equal(seen.u, "https://s.example/api/msgs?since=999999999&peek=1");
+  assert.equal(seen.init.headers["x-key"], "KEY1"); assert.ok(!seen.u.includes("KEY1"));
+  assert.equal(await keepAlive("https://s.example", "K", async () => ({ ok: false, status: 401 })), false);
+});
+// 스킬 글: 셋톡 연결 안내가 기대는 자리가 사라지지 않게
+const { readFileSync } = await import("node:fs");
+const md = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
+await t("settok-wake 스킬: 셋톡 안내가 가리키는 1~5단계 번호가 그대로", async () => {
+  const s = md("skills/settok-wake/SKILL.md");
+  for (const h of ["## 1. 대상 고르기", "## 2. 대상 준비", "## 3. Worker 올리기", "## 4. 열쇠 넣기", "## 5. 셋톡에 연결하기"]) assert.ok(s.includes("\n" + h), h);
+});
+await t("settok-watch 스킬: 이름표 첫 줄이 같고, 실시간이 안 되면 확인으로, 설명은 1024자 안", async () => {
+  const s = md("skills/settok-watch/SKILL.md");
+  assert.equal(s.match(/^셋톡 방 확인: <방 이름>$/gm).length, 2);
+  for (const w of ["live_ticket", "watch_cmd", "check_inbox", "ack_inbox", "CLAUDE_CODE_REMOTE", "5-B"]) assert.ok(s.includes(w), w);
+  assert.ok(/^description: (.+)$/m.exec(s)[1].length <= 1024);
 });
 await t("live-listen: 한글·띄어쓰기·바로가기 폴더에서 직접 실행해도 켜짐", async () => {
   const { mkdtempSync, copyFileSync, symlinkSync, rmSync } = await import("node:fs");

@@ -3,7 +3,8 @@
 //
 // 하는 일: AI 자리 열쇠로 입장권을 받아 실시간 연결을 붙이고, 그 AI를 부른 글 신호가 오면
 //          내가 정한 명령(SETTOK_ON_CALL)을 실행해요. 글 내용은 오지 않아요 — 깨어난 AI가 원래 길로 읽어요.
-//          연결이 붙어 있는 동안 셋톡은 그 자리 주기 확인을 5분에 한 번이면 된다고 알려 줘요(poll_after_sec:300).
+//          연결이 붙어 있는 동안 4분마다 셋톡에 "아직 있어요" 읽기를 한 번 보내요. 7분 동안 읽지 않은 자리에는
+//          연결이 붙어 있어도 신호가 안 와요. 글은 받지 않고 읽음 표시도 안 바뀌고, AI도 깨우지 않아요(사용량 없음).
 //
 // 쓰는 법 (열쇠는 환경 변수로만. 파일·명령 기록·셋톡 방에 쓰지 마세요):
 //   SETTOK_KEY=<그 AI 초대 링크의 k= 뒤 값> SETTOK_ON_CALL='claude -p "셋톡 신호: $SETTOK_SIGNAL"' node scripts/live-listen.mjs
@@ -20,7 +21,7 @@ import { fileURLToPath } from "node:url";
 const ORIGIN = (process.env.SETTOK_ORIGIN || "https://chat.gonipro.app").replace(/\/+$/, "");
 const KEY = process.env.SETTOK_KEY || "";
 const ON_CALL = process.env.SETTOK_ON_CALL || "";
-const PING_MS = 4 * 60e3;   // 4분마다 ping (서버가 바로 pong, 셋톡을 깨우지 않음)
+export const KEEP_MS = 4 * 60e3;   // 4분마다 ping + 이어 가기 읽기 (셋톡은 7분 동안 안 읽은 자리에 신호를 끊어요)
 const MAX_WAIT = 60e3;      // 끊기면 1·2·4…최대 60초 뒤 다시
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
@@ -41,6 +42,13 @@ export async function ticket(origin, key, f = fetch) { // 입장권 (60초·한 
   if (r.status === 401 || r.status === 403) return { stop: j.error || "열쇠가 맞지 않거나 AI 자리가 아니에요" };
   if (!r.ok || !j.t) return { retry: j.error || ("입장권 실패 " + r.status) };
   return { t: j.t, me: j.me };
+}
+
+// 신호 이어 가기: 글 없이(since를 아주 크게) 읽음 표시도 안 바꾸는(peek) 읽기. 열쇠는 헤더로만
+export async function keepAlive(origin, key, f = fetch) {
+  const r = await f(origin + "/api/msgs?since=999999999&peek=1", { headers: { "x-key": key, "user-agent": "settok-live-listen/1" } });
+  try { await r.body?.cancel(); } catch { }
+  return r.ok;
 }
 
 let busy = Promise.resolve(); // 명령은 한 번에 하나씩 (부름이 몰려도 겹쳐 깨우지 않음)
@@ -64,7 +72,7 @@ async function main() {
       const why = await new Promise(end => {
         const ws = new WebSocket(ORIGIN.replace(/^http/, "ws") + "/api/ai/live?t=" + encodeURIComponent(tk.t));
         let pi;
-        ws.onopen = () => { wait = 1000; log("연결됨", tk.me ? "(" + tk.me + ")" : ""); pi = setInterval(() => { try { ws.send("ping"); } catch { } }, PING_MS); };
+        ws.onopen = () => { wait = 1000; log("연결됨", tk.me ? "(" + tk.me + ")" : ""); pi = setInterval(() => { try { ws.send("ping"); } catch { } keepAlive(ORIGIN, KEY).then(ok => { if (!ok) log("이어 가기 읽기 실패"); }).catch(e => log("이어 가기 읽기 실패", e.message)); }, KEEP_MS); };
         ws.onmessage = ev => { if (ev.data === "pong") return; const s = signalOf(ev.data); if (!s) return; if (s.bye) { end("bye:" + s.bye); try { ws.close(); } catch { } return; } run(s); };
         ws.onclose = ev => { clearInterval(pi); end("close:" + ev.code); };
         ws.onerror = () => { };
