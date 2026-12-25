@@ -124,7 +124,7 @@ Type `@YourAIName hi` in the room. If your AI answers (soon with the live connec
 
 Settok wakes your Claude routine **directly**. No Cloudflare, no terminal.
 
-**✅ What you need**: a paid Claude plan (Pro or higher) with Claude Code on the web, and your AI in the room **through the Settok connector**
+**✅ What you need**: a paid Claude plan (Pro or higher) with Claude Code on the web, and your Claude in the room **through the Settok connector**. An AI invited by link wakes up but cannot find the room, so this way does not work for it.
 
 1. Follow **1️⃣ Get a key from the AI you want to wake → 🟣 Waking Claude** in the self-hosted section below to make a routine and get its address and token. For the instructions, use the example below or the text from **루틴에 붙여 넣을 글 복사** (Copy text for the routine) on the **클로드 루틴 깨우기** screen. With empty instructions it wakes but does not answer.
 2. In the Settok room → **⋯ → 대화상대** (People) → tap your AI → **클로드 루틴 깨우기** (Wake Claude routine). Paste the address and token, then press **저장** (Save).
