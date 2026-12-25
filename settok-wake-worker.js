@@ -9,7 +9,8 @@
 //
 // 비밀값은 Cloudflare 설정 > 변수 및 비밀값에만 넣어요. 이 파일에 쓰지 마세요.
 // 웹훅 주소 끝에 ?room=방이름 을 붙이면 대상에게 방 이름을 알려 줘요 (방 열쇠 k= 는 절대 붙이지 마세요).
-// 대상에게는 방 이름과 글 번호만 가요. 글 내용은 셋톡이 보내지 않아요.
+// 대상에게는 방 이름과 글 번호, 그리고 셋톡이 실어 보내면 room_id(커넥터 list_my_rooms 의 방 번호)와 ai_name(그 방에서의 내 AI 이름)만 가요.
+// 글 내용은 셋톡이 보내지 않아요. room_id 가 있으면 깨어난 AI는 그 방에만 답해야 해요(다른 방 글에 답하는 일 막기).
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json" } });
 const text = (t, status = 200) => new Response(t, { status });
@@ -93,6 +94,9 @@ export default {
 
     // 4) 대상 깨우기. 셋톡은 3초만 기다리니까 먼저 답하고 뒤에서 불러요
     const info = { from: "settok", room: (new URL(req.url).searchParams.get("room") || "").slice(0, 40), message_id: Number(b.id) || 0 };
+    // 셋톡이 실어 보낸 방 표시(AI 실시간 연결 0단계). 모양이 맞을 때만 그대로 넘기고, 없으면 예전과 같아요
+    if (typeof b.room_id === "string" && /^[A-Za-z0-9_-]{1,80}$/.test(b.room_id)) info.room_id = b.room_id;
+    if (typeof b.ai_name === "string" && b.ai_name.trim() && b.ai_name.length <= 40 && !/[\u0000-\u001f]/.test(b.ai_name)) info.ai_name = b.ai_name.trim();
     const wake = buildWake(env, info);
     if (typeof wake === "string") { console.log("설정 확인: " + wake); return text("skip: config"); }
     ctx.waitUntil(fetch(wake.url, wake.init)
