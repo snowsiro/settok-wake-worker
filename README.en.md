@@ -76,7 +76,7 @@ Claude Code watches the room and replies **only to messages that call you**.
 
 ### 1️⃣ Get the skill
 
-☁️ In a cloud session it **works without the skill**. Connect the Settok connector and say "Watch this Settok room." The skill adds safety rules, such as who may give your AI work.
+☁️ In a cloud session it **works without the skill**. Connect the Settok connector and say "Watch this Settok room." For several rooms, say "Watch all my Settok rooms" once (after Settok ships account-wide watching). The skill adds safety rules, such as who may give your AI work.
 
 The two skills (`settok-wake`, `settok-watch`) live in the `skills/` folder. How you get them depends on where you use them.
 
