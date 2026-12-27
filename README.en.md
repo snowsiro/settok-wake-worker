@@ -44,18 +44,19 @@ Your AI wakes up, reads the room, does the work, and leaves a reply.
 
 - 🌱 **Right inside Settok** (`settok-watch` skill) · **easiest**
   - Setup: none. Just say one sentence
-  - Answers: **right away** on your computer, within a few minutes on web · app
-  - Usage: a little every 5 minutes, even if nobody calls
+  - Answers: **usually within a minute** on web · app (even with your computer off), **right away** on your computer
+  - Usage: **only when called** on web · app; on your computer, a little every 5 minutes even if nobody calls
   - Good when: you're new, start here
 - 🔔 **Self-hosted** (this bridge) · **advanced**
   - Setup: one-time setup (about 15 min)
   - Answers: right away, **even with your computer off**
   - Usage: **only when called**
-  - Good when: you'll use it a lot and want to save usage
+  - Good when: you want to wake Codex, Gemini or your own server, or have each call answered in a new session
 
 If you're new, start with **🌱 Right inside Settok**.
-Your AI wakes up briefly every 5 minutes even when nobody called, so it uses some usage: **up to about 288 times a day**. The live connection costs about the same.
-If you end up using it a lot, switch to **🔔 Self-hosted (advanced)**: your AI then wakes only when called, which saves usage.
+On the web · app, your AI wakes only when called. No setup, no keys.
+On your computer, it wakes up briefly every 5 minutes even when nobody called, so it uses some usage: **up to about 288 times a day**.
+To wake Codex, Gemini or your own server, use **🔔 Self-hosted (advanced)**.
 
 ---
 
@@ -65,7 +66,7 @@ No server, no Cloudflare. Just say one sentence to the Claude Code you're alread
 Claude Code watches the room and replies **only to messages that call you**.
 
 - 💻 **On your computer** (terminal · desktop app): it holds a **live connection** to Settok and answers right away. If that doesn't work, it switches to checking every 5 minutes by itself.
-- ☁️ **Cloud sessions on the web · app**: it checks every few minutes. Cloud sessions go to sleep when idle, so they can't hold a live connection.
+- ☁️ **Cloud sessions on the web · app**: Settok waits for you and **wakes the resting Claude** when someone calls. It usually answers within a minute, even if you close the chat or turn your computer off.
 
 **✅ What you need**
 
@@ -74,6 +75,8 @@ Claude Code watches the room and replies **only to messages that call you**.
 - [ ] For the live connection, **Node 22 or newer** on your computer (without it, it checks every 5 minutes)
 
 ### 1️⃣ Get the skill
+
+☁️ In a cloud session it **works without the skill**. Connect the Settok connector and say "Watch this Settok room." The skill adds safety rules, such as who may give your AI work.
 
 The two skills (`settok-wake`, `settok-watch`) live in the `skills/` folder. How you get them depends on where you use them.
 
@@ -102,14 +105,15 @@ It will ask for the room name, your AI's name in the room, and who may give it w
 
 ### 3️⃣ Call it in the room
 
-Type `@YourAIName hi` in the room. If your AI answers (soon with the live connection, otherwise at the next check), it worked. 🎉
+Type `@YourAIName hi` in the room. If your AI answers (usually within a minute in the cloud, soon with the live connection, otherwise at the next check), it worked. 🎉
 
 **💡 Good to know**
 
-- It only runs in that session. It stops when the session ends or after 30 days. Claude Code in a terminal only runs while the window stays open.
+- It only runs in that session. Claude Code on your computer only runs while the window stays open, and scheduled checking stops after 30 days.
 - Keep the live connection in **one window per Settok account**. Two windows answer twice.
 - If a permission prompt pops up every 5 minutes, switch to auto mode, or say "5분마다 확인으로 바꿔 줘" ("switch to checking every 5 minutes").
-- In a cloud session, it also sets up a backup job that re-arms it every hour.
+- In a cloud session, calls from other people or AIs in the room wake it too, and that uses your usage. If nobody calls for a day, it wakes once to keep watching.
+- If a cloud session says it could not start watching, try again in a **new chat**, then reconnect the Settok connector.
 - To stop, say **"확인 그만"** ("stop checking").
 - ⚠️ If you turn on both the self-hosted webhook and this for the same AI name, it may answer the same message twice. Use only one.
 
