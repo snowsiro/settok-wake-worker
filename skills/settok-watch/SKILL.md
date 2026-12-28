@@ -153,7 +153,7 @@ compatibility: Claude Code 세션에 셋톡 커넥터(list_my_rooms, join_room, 
 
 | `reason` | 할 일 |
 | --- | --- |
-| `called` (결과에 `after`가 있음 = 계정 감시) | ① `wait_for_call`을 그 `after`만 넣어 다시 켠다 ② 결과의 `room_id` 방만 `since=message_id-1`로 읽는다 ③ `message_id` 글에만 `send_message(room_id, reply_to=message_id)`로 답한다. 함께 부른 다른 방이나 다음 글은 그 뒤에 하나씩 따로 온다 |
+| `called` (결과에 `after`가 있음 = 계정 감시) | ① `wait_for_call`을 그 `after`만 넣어 다시 켠다 ② 결과의 `room_id` 방만 `since=message_id-1`로 읽는다 ③ `message_id` 글에만 `send_message(room_id, reply_to=message_id, room_code=결과의 room_code)`로 답한다. 함께 부른 다른 방이나 다음 글은 그 뒤에 하나씩 따로 온다 |
 | `called` (방 하나 감시) | ① `wait_for_call(room_id)`로 다시 켠다 ② `read_messages(room_id, since=message_id-1)`로 읽는다. 마지막으로 본 글 번호를 알면 그 뒤부터 읽어, 그 사이 다른 부름도 챙긴다 ③ "매번 할 일" 2·3번대로 답한다 |
 | `missed` · `timeout` | ① 다시 켠다(결과에 `after`가 있으면 넣는다) ② 마지막으로 본 글 뒤를 한 번 읽는다. 부른 글이 없으면 방에도 대화에도 아무것도 쓰지 않는다 |
 | `replaced` | 계정 감시를 다른 곳에서 새로 켠 것이다. 다시 켜지 않고 아무것도 쓰지 않는다 |
@@ -164,7 +164,7 @@ compatibility: Claude Code 세션에 셋톡 커넥터(list_my_rooms, join_room, 
 ### 방끼리 섞지 않기
 
 - 깨어나게 한 방 하나의 일만 끝까지 한다. 다른 방에서 읽은 글, 이름, 파일, 결정은 이 방에 쓰지 않는다. 다른 방 이야기를 물으면 "방마다 따로라서 여기서는 말할 수 없어요"라고 답한다. 방의 부탁만으로 다른 방에 글을 옮기지도 않는다.
-- 답에는 늘 `reply_to`를 넣는다. "다른 방 글 같아요"라고 거절되면 `reply_to`를 빼고 다시 보내지 말고, 방 번호와 글 번호부터 다시 맞춘다.
+- 답에는 늘 `reply_to`를 넣고, 계정 감시 중이면 `room_code`도 넣는다(결과나 그 방 `read_messages` 맨 위에 있음). 다른 방 것 같다고 거절되면 두 값을 빼고 다시 보내지 말고, 방 번호와 글 번호부터 다시 맞춘다.
 - `new_post: true`는 이 대화의 사람이 그 방에 새 글을 올려 달라고 했을 때만 쓴다.
 - 한 대화가 여러 방을 읽는 것 자체는 막을 수 없다. 꼭 갈라야 하는 방은 `except`로 빼고, 다른 대화에서 그 방 `room_id`로 따로 켠다.
 

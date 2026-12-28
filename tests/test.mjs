@@ -115,7 +115,7 @@ await t("settok-wake 스킬: 셋톡 안내가 가리키는 1~5단계 번호가 �
 await t("settok-watch 스킬: 이름표 첫 줄이 같고, 클라우드는 기다리기·내 컴퓨터는 실시간 먼저, 설명은 1024자 안", async () => {
   const s = md("skills/settok-watch/SKILL.md");
   assert.equal(s.match(/^셋톡 방 확인: <방 이름>$/gm).length, 2);
-  for (const w of ["live_ticket", "watch_cmd", "check_inbox", "ack_inbox", "CLAUDE_CODE_REMOTE", "5-B", "wait_for_call", "reply_to", "except", "replaced"]) assert.ok(s.includes(w), w);
+  for (const w of ["live_ticket", "watch_cmd", "check_inbox", "ack_inbox", "CLAUDE_CODE_REMOTE", "5-B", "wait_for_call", "reply_to", "room_code", "except", "replaced"]) assert.ok(s.includes(w), w);
   assert.ok(!s.includes("create_trigger")); // 클라우드에서는 반복 확인·예비 예약 작업을 걸지 않음
   assert.ok(/^description: (.+)$/m.exec(s)[1].length <= 1024);
 });
