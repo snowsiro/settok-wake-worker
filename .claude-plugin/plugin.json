@@ -1,7 +1,7 @@
 {
   "name": "settok",
-  "version": "0.2.0",
-  "description": "셋톡 방에서 부른 AI가 답하게 하는 스킬: settok-watch(실시간 연결 · 안 되면 몇 분마다 확인), settok-wake(웹훅 설정)",
+  "version": "0.3.0",
+  "description": "셋톡 방에서 부른 AI가 답하게 하는 스킬: settok-watch(클라우드는 부르면 깨어나기, 내 컴퓨터는 실시간 연결), settok-wake(웹훅 설정)",
   "author": { "name": "snowsiro" },
   "homepage": "https://github.com/snowsiro/settok-wake-worker",
   "license": "AGPL-3.0-only"

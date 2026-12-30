@@ -112,10 +112,11 @@ await t("settok-wake 스킬: 셋톡 안내가 가리키는 1~5단계 번호가 �
   const s = md("skills/settok-wake/SKILL.md");
   for (const h of ["## 1. 대상 고르기", "## 2. 대상 준비", "## 3. Worker 올리기", "## 4. 열쇠 넣기", "## 5. 셋톡에 연결하기"]) assert.ok(s.includes("\n" + h), h);
 });
-await t("settok-watch 스킬: 이름표 첫 줄이 같고, 실시간이 안 되면 확인으로, 설명은 1024자 안", async () => {
+await t("settok-watch 스킬: 이름표 첫 줄이 같고, 클라우드는 기다리기·내 컴퓨터는 실시간 먼저, 설명은 1024자 안", async () => {
   const s = md("skills/settok-watch/SKILL.md");
   assert.equal(s.match(/^셋톡 방 확인: <방 이름>$/gm).length, 2);
-  for (const w of ["live_ticket", "watch_cmd", "check_inbox", "ack_inbox", "CLAUDE_CODE_REMOTE", "5-B"]) assert.ok(s.includes(w), w);
+  for (const w of ["live_ticket", "watch_cmd", "check_inbox", "ack_inbox", "CLAUDE_CODE_REMOTE", "5-B", "wait_for_call", "reply_to", "room_code", "except", "replaced"]) assert.ok(s.includes(w), w);
+  assert.ok(!s.includes("create_trigger")); // 클라우드에서는 반복 확인·예비 예약 작업을 걸지 않음
   assert.ok(/^description: (.+)$/m.exec(s)[1].length <= 1024);
 });
 await t("live-listen: 한글·띄어쓰기·바로가기 폴더에서 직접 실행해도 켜짐", async () => {
